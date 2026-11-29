@@ -1,7 +1,9 @@
-/* Brand/Typing headline: Inter SemiBold 100 / 118.272, -7.392px tracking */
+/* Hero headline: Inter SemiBold 100, -7.392% tracking; lines 86 apart, the
+   typing line 101 below the second (Figma / prototype). One size for every
+   line and every word. */
 .root {
   font-size: var(--fs-display-xl);
-  line-height: 1.18272;
+  line-height: 0.86;
   font-weight: 600;
   letter-spacing: -0.07392em;
   text-transform: uppercase;
@@ -9,48 +11,48 @@
 }
 
 .line {
-  position: relative;
   display: block;
   white-space: nowrap;
+}
+
+/* Rolling word line: clipped, so words slide in and out of it. The ghost
+   (widest word, invisible) holds its width and height. */
+.word {
+  position: relative;
+  overflow: hidden;
+  /* room for the full capitals inside the clip, spacing unchanged */
+  padding: 0 0.1em 0.06em 0;
+  margin: 0 0 -0.06em;
+  color: var(--blue-600);
 }
 
 .ghost {
   visibility: hidden;
 }
 
-.typed {
+.roll {
   position: absolute;
   left: 0;
   top: 0;
-}
-
-.line:last-child .ghost {
-  font-size: 1.3em;
+  white-space: nowrap;
+  will-change: transform;
 }
 
 .blue {
   color: var(--blue-600);
 }
 
-/* "remember." is set at 130px in Figma */
-.big {
-  font-size: 1.3em;
+/* Mobile (dark block): white lines, typed word in blue, tighter type. */
+.compact {
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--white);
 }
 
-.cursor {
-  display: inline-block;
-  font-size: 0.76em;
-  margin-left: 0.04em;
-  font-weight: 400;
-  color: var(--navy-900);
+.compact .blue {
+  color: inherit;
 }
 
-.blink {
-  animation: blink 750ms steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+.compact .word {
+  color: var(--blue-600);
 }

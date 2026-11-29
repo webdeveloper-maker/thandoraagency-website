@@ -10,7 +10,10 @@ import styles from "@/styles/sections/shared/WhoWeAre.module.css";
 export function WhoWeAre({ variant = "home" }: { variant?: "home" | "about" }) {
   const showButton = variant === "home";
   return (
-    <section className={`${styles.section} ${variant === "about" ? styles.about : ""}`} aria-labelledby="who-title">
+    <section
+      className={`${styles.section} ${variant === "about" ? styles.about : styles.home}`}
+      aria-labelledby="who-title"
+    >
       <GridDecor style={{ left: u(-178), top: u(-237) }} />
       <GridDecor style={{ left: u(860), top: u(670) }} />
 
@@ -27,7 +30,7 @@ export function WhoWeAre({ variant = "home" }: { variant?: "home" | "about" }) {
           </Reveal>
           {showButton && (
             <Reveal delay={0.1}>
-              <PillButton href="/about/" className={styles.button}>
+              <PillButton href="/about/" className={`${styles.button} ${styles.desktopOnly}`}>
                 More About THANDORA
               </PillButton>
             </Reveal>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { AboutHero } from "@/components/sections/about/AboutHero";
 import { Believe } from "@/components/sections/about/Believe";
@@ -7,11 +8,13 @@ import { BrandClose } from "@/components/sections/shared/BrandClose";
 import { GradientBanner } from "@/components/sections/shared/GradientBanner";
 import { WhoWeAre } from "@/components/sections/shared/WhoWeAre";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
+  path: "/about/",
   description:
-    "Who we are: a Chennai brand-building and digital marketing agency where tradition legacy and modern technology come together.",
-};
+    "Meet Thandora, a Chennai brand-building and digital marketing agency where tradition, legacy and modern technology come together to build brands people remember.",
+  keywords: ["about Thandora", "brand strategy agency", "marketing agency Chennai", "creative digital agency"],
+});
 
 export default function AboutPage() {
   return (

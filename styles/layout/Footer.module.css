@@ -18,6 +18,16 @@
   z-index: 1;
 }
 
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandName {
+  display: none;
+}
+
 .brand img {
   width: calc(38.523 * var(--s));
   height: calc(36 * var(--s));
@@ -153,79 +163,106 @@
   }
 }
 
+/* Phones (Figma mobile footer) */
 @media (max-width: 767px) {
   .footer {
-    padding: 48px 20px 120px;
-    padding-bottom: max(120px, env(safe-area-inset-bottom));
+    height: auto;
+    min-height: 0;
+    padding: 40px 25px max(40px, env(safe-area-inset-bottom));
   }
 
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
     row-gap: 0;
   }
 
   .brand {
-    padding-bottom: 32px;
-  }
-
-  .col > .heading,
-  .col > ul {
-    display: none;
-  }
-
-  .accordion {
-    display: block;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .col:last-child .accordion {
+    grid-column: 1 / -1;
+    padding-bottom: 28px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .accordion summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 52px;
-    list-style: none;
-    cursor: pointer;
+  .brand img {
+    width: 30px;
+    height: 28px;
   }
 
-  .accordion summary::-webkit-details-marker {
+  .brandName {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .tagline {
+    padding-top: 14px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+
+  .tagline br {
     display: none;
   }
 
-  .accordion summary::after {
-    content: "+";
-    font-size: 18px;
-    letter-spacing: 0;
-    transition: transform var(--dur-base) var(--ease-out);
+  .col {
+    padding-top: 24px;
   }
 
-  .accordion[open] summary::after {
-    transform: rotate(45deg);
+  .heading {
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.12em;
   }
 
-  .accordion ul {
-    padding: 0 0 20px;
+  .col ul {
+    gap: 2px;
+    padding-top: 16px;
   }
 
-  .accordion .link {
-    padding: 4px 0;
+  .link {
+    font-size: 13px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.85);
   }
 
-  /* Sized to the window so the whole wordmark fits (~92% wide). */
+  .accordion {
+    display: none !important;
+  }
+
+  /* Connect: one line of links at the foot, separated by dots */
+  .col:last-child {
+    grid-column: 1 / -1;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .col:last-child > .heading {
+    display: none;
+  }
+
+  .col:last-child > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
+    padding: 0;
+  }
+
+  .col:last-child li + li::before {
+    content: "·";
+    margin: 0 6px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .col:last-child .link {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
   .wordmark {
-    gap: 2vw;
-    bottom: -4px;
-  }
-
-  .wordmark img {
-    width: 14.5vw;
-    height: 13.5vw;
-  }
-
-  .wordmark span {
-    font-size: 20vw;
+    display: none;
   }
 }

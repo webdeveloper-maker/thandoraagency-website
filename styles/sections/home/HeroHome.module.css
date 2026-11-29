@@ -248,12 +248,14 @@
   top: calc(678 * var(--u));
 }
 
-/* King + bust group: the king's 880 x 557 box, bottom right. */
+/* King + bust group: the king's 880 x 557 box, bottom right. Sized by the
+   screen width (as in the prototype), not the height-fitted frame, so wide
+   short screens don't shrink it; it stands on the screen's bottom edge. */
 .figures {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: calc(880 * var(--u));
+  width: calc(880 * min(2px, 100vw / 1440));
   aspect-ratio: 880 / 557;
   z-index: 2;
   will-change: transform;
@@ -268,14 +270,14 @@
   z-index: 2;
 }
 
-/* Stone bust (Figma): 382 wide, flush with the right edge, its top at frame
-   y 224, so the book stack stands on the king's desk (89 above the frame
-   bottom), behind the king. */
+/* Stone bust: 344 wide (a little smaller than Figma's 382), flush with the
+   right edge and set a little lower (62 above the frame bottom), so the
+   book stack stands on the king's desk, behind the king. */
 .scholar {
   position: absolute;
   right: 0;
-  bottom: calc(89 / 557 * 100%);
-  width: calc(382 / 880 * 100%);
+  bottom: calc(62 / 557 * 100%);
+  width: calc(344 / 880 * 100%);
   height: auto;
   z-index: 1;
 }
@@ -313,130 +315,209 @@
   }
 }
 
-/* Mobile: stacked, pillars cropped to 25% width at the edges */
+/* ---- Mobile hero (Figma mobile home, 390 wide; --m = 1 Figma px) ---- */
+.mobile {
+  display: none;
+}
+
 @media (max-width: 767px) {
-  .stage {
-    height: auto;
-    min-height: 0;
-    padding: calc(var(--header-h) + 32px) 20px 56px;
-  }
-
-  .scene1 {
-    position: relative;
-    inset: auto;
-  }
-
-  .scene2 {
+  .stage,
+  .stacked {
     display: none;
   }
 
-  .pillar {
-    top: 0;
-    width: 25%;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .pillar img {
-    width: auto;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-  }
-
-  .pillarLeft {
-    left: 0;
-  }
-
-  .pillarLeft img {
-    position: absolute;
-    right: 0;
-  }
-
-  .pillarRight {
-    right: 0;
-  }
-
-  .arch {
-    top: -24px;
-    left: -10%;
-    right: -10%;
-    height: auto;
-    aspect-ratio: 1122 / 369;
-  }
-
-  .archFill {
-    border-width: 0 calc(120vw * 340 / 1122);
-    border-image-width: 0 calc(120vw * 340 / 1122);
-  }
-
-  .content {
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .logo,
-  .headline,
-  .sub,
-  .cta {
-    position: relative;
-    top: auto;
-    left: auto;
-    translate: none;
-  }
-
-  .logo {
-    width: 160px;
-    height: auto;
-    margin-top: 24px;
-  }
-
-  .headline {
-    width: auto;
-    margin-top: 28px;
-    font-size: var(--fs-h1-hero);
-    line-height: 1.125;
-    letter-spacing: -0.02em;
-  }
-
-  .sub {
-    width: auto;
-    max-width: 30ch;
-    margin-top: 16px;
-    font-size: var(--fs-body-lg);
-    line-height: 1.53;
-    letter-spacing: -0.02em;
-    /* #767474 on white is 4.6:1 — passes AA for body text. */
-  }
-
-  .cta {
-    width: 100%;
-    margin-top: 28px;
-  }
-
-  .cta a {
-    width: 100%;
-  }
-
-  .stacked {
+  .mobile {
+    --m: min(calc(100vw / 390), 1.6px);
     display: block;
-    padding: 24px 20px 0;
-    background: url("../../../public/images/home/hero/hero2-bg.avif") center / cover;
+  }
+
+  .mStage {
+    position: relative;
+    height: 100svh;
+    min-height: calc(600 * var(--m));
     overflow: hidden;
+    background: var(--white);
   }
 
-  .stacked p {
-    font-size: 40px;
-    letter-spacing: -2.5px;
+  .mBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 50%;
+    pointer-events: none;
   }
 
-  .stacked img {
-    width: 120%;
+  /* Temple pillar on the right: 606 wide at left -76, top -152, so its
+     carved lion (art x 358-491, y 307-563) stands beside the headline at
+     x 300+, y 170-440. */
+  .mPillar {
+    position: absolute;
+    left: calc(-76 * var(--m));
+    top: calc(-152 * var(--m));
+    width: calc(606 * var(--m));
     max-width: none;
-    margin: 16px 0 0 -10%;
+    height: auto;
+    z-index: 1;
+  }
+
+  .mCopy {
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Inter Bold 36 / 40, left 25, top 96 */
+  .mHeadline {
+    position: absolute;
+    top: calc(96 * var(--m));
+    left: calc(25 * var(--m));
+    font-size: calc(36 * var(--m));
+    line-height: calc(40 * var(--m));
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #000;
+  }
+
+  /* 13.5 / 20, #767474, left 33, top 298, 290 wide */
+  .mSub {
+    position: absolute;
+    top: calc(298 * var(--m));
+    left: calc(33 * var(--m));
+    width: calc(290 * var(--m));
+    font-size: calc(13.5 * var(--m));
+    line-height: calc(20 * var(--m));
+    letter-spacing: -0.02em;
+    color: var(--grey-500);
+  }
+
+  /* LET'S TALK: 131 x 41 at left 33, top 384 */
+  .mCopy .mCta {
+    position: absolute;
+    top: calc(384 * var(--m));
+    left: calc(33 * var(--m));
+    width: calc(131 * var(--m));
+    min-height: 0;
+    height: calc(41 * var(--m));
+    padding: 0;
+    justify-content: center;
+    font-size: calc(12 * var(--m));
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+
+  /* King at his desk: 520 wide at left -100, standing on the screen's
+     bottom edge. The bust (229 wide at left 215) sits 67 above it, behind. */
+  .mKing,
+  .mBust {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    will-change: transform;
+  }
+
+  .mKing {
+    left: calc(-100 * var(--m));
+    bottom: 0;
+    width: calc(520 * var(--m));
+    z-index: 3;
+  }
+
+  .mBust {
+    left: calc(215 * var(--m));
+    bottom: calc(67 * var(--m));
+    width: calc(229 * var(--m));
+    z-index: 2;
+  }
+
+  .mCue {
+    position: absolute;
+    left: 50%;
+    bottom: calc(24 * var(--m) + env(safe-area-inset-bottom));
+    z-index: 4;
+    translate: -50% 0;
+    font-size: calc(12.5 * var(--m));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .mCue span {
+    display: inline-block;
+    animation: cue-bob 1.6s var(--ease-in-out, ease-in-out) infinite;
+  }
+
+  /* Dark block: black with the logo watermark, fading to white at the foot
+     into "Who are we". */
+  .mDark {
+    position: relative;
+    overflow: hidden;
+    padding: calc(46 * var(--m)) calc(24 * var(--m)) calc(64 * var(--m));
+    background: #000;
+    color: var(--white);
+  }
+
+  .mDarkBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+    filter: invert(1) brightness(0.55);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .mDark::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(120, 120, 120, 0.6) 55%, var(--white) 100%);
+    pointer-events: none;
+  }
+
+  .mDarkCopy {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* START YOUR / DIGITAL / GROWTH WITH / word: Inter SemiBold 40 / 40 */
+  .mTyping {
+    font-size: calc(40 * var(--m)) !important;
+  }
+
+  .mTitle {
+    margin-top: calc(46 * var(--m));
+    font-size: calc(22 * var(--m));
+    line-height: calc(29 * var(--m));
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .mBody {
+    margin-top: calc(14 * var(--m));
+    font-size: calc(14 * var(--m));
+    line-height: calc(18 * var(--m));
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  /* Explore Services: 201 x 47 */
+  .mDarkCopy .mButton {
+    margin-top: calc(28 * var(--m));
+    min-height: 0;
+    height: calc(47 * var(--m));
+    padding: 0 calc(24 * var(--m));
+    font-size: calc(16 * var(--m));
+    box-shadow: 0 calc(8 * var(--m)) calc(24 * var(--m)) rgba(49, 92, 255, 0.35);
+  }
+}
+
+@keyframes cue-bob {
+  50% {
+    transform: translateY(3px);
   }
 }

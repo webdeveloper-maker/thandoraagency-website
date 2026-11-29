@@ -1,87 +1,85 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import styles from "@/styles/ui/TypingLoop.module.css";
 
 /**
- * "Brand words / Typing loop" (Figma 429:101):
- * uppercase text types at 30ms per character, then pauses 1.5s while the
- * cursor blinks every 375ms, and repeats continuously.
+ * Hero headline (Figma prototype):
+ *   START YOUR DIGITAL
+ *   GROWTH WITH
+ *   <word>
+ * The first lines stay put; the last word rolls: it slides up out of its
+ * line while the next slides up in from below and settles with a small
+ * bounce. THANDORA. → TRUST. → TECHNOLOGY. → … every 2 seconds. Same on
+ * desktop and mobile.
  */
-const LINES = [
-  [{ text: "BECOME THE" }],
-  [{ text: "BRAND", blue: true }, { text: " PEOPLE" }],
-  [{ text: "REMEMBER.", big: true }],
-] as const;
+const WORDS = ["THANDORA.", "TRUST.", "TECHNOLOGY."] as const;
+const STEP_MS = 2000;
 
-const FULL = LINES.map((l) => l.map((s) => s.text).join("")).join(" ");
-const TOTAL = LINES.reduce((n, l) => n + l.reduce((m, s) => m + s.text.length, 0), 0);
-const CHAR_MS = 30;
-const PAUSE_MS = 1500;
-
-export function TypingLoop({ className, active = true }: { className?: string; active?: boolean }) {
+/**
+ * `compact`: the mobile layout (Figma mobile home): four lines, START YOUR /
+ * DIGITAL / GROWTH WITH / <word>, white on dark with the word in blue.
+ */
+export function TypingLoop({
+  className,
+  active = true,
+  compact = false,
+}: {
+  className?: string;
+  active?: boolean;
+  compact?: boolean;
+}) {
   const reduce = useReducedMotion();
-  const [count, setCount] = useState(TOTAL);
+  const [word, setWord] = useState(0);
 
   useEffect(() => {
     if (reduce || !active) {
-      setCount(TOTAL);
+      setWord(0);
       return;
     }
-    let n = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      n += 1;
-      setCount(n);
-      timer = setTimeout(() => {
-        if (n >= TOTAL) {
-          n = 0;
-          tick();
-        } else tick();
-      }, n >= TOTAL ? PAUSE_MS : CHAR_MS);
-    };
-    setCount(0);
-    timer = setTimeout(tick, CHAR_MS);
-    return () => clearTimeout(timer);
+    const id = window.setInterval(() => setWord((w) => (w + 1) % WORDS.length), STEP_MS);
+    return () => window.clearInterval(id);
   }, [reduce, active]);
 
-  const typingDone = count >= TOTAL;
-  let remaining = count;
-  let cursorPlaced = false;
-
   return (
-    <p className={`${styles.root} ${className ?? ""}`} aria-label={FULL}>
-      {LINES.map((line, li) => {
-        const lineLen = line.reduce((m, s) => m + s.text.length, 0);
-        const visibleInLine = Math.max(0, Math.min(lineLen, remaining));
-        remaining -= lineLen;
-        const showCursor = !cursorPlaced && (visibleInLine < lineLen || li === LINES.length - 1);
-        if (showCursor) cursorPlaced = true;
-        let left = visibleInLine;
-        return (
-          <span key={li} className={styles.line} aria-hidden>
-            {/* Full line, invisible, reserves the width so layout never shifts while typing. */}
-            <span className={styles.ghost}>{line.map((seg) => seg.text).join("")}</span>
-            <span className={styles.typed}>
-            {line.map((seg, si) => {
-              const shown = seg.text.slice(0, Math.max(0, left));
-              left -= seg.text.length;
-              const cls = [
-                "blue" in seg && seg.blue ? styles.blue : "",
-                "big" in seg && seg.big ? styles.big : "",
-              ].join(" ");
-              return (
-                <span key={si} className={cls}>
-                  {shown}
-                </span>
-              );
-            })}
-            {showCursor && <span className={`${styles.cursor} ${typingDone ? styles.blink : ""}`}>|</span>}
-            </span>
+    <p
+      className={`${styles.root} ${compact ? styles.compact : ""} ${className ?? ""}`}
+      aria-label="Start your digital growth with Thandora."
+    >
+      {compact ? (
+        <>
+          <span className={styles.line} aria-hidden>
+            START YOUR
           </span>
-        );
-      })}
+          <span className={styles.line} aria-hidden>
+            DIGITAL
+          </span>
+        </>
+      ) : (
+        <span className={styles.line} aria-hidden>
+          START YOUR DIGITAL
+        </span>
+      )}
+      <span className={styles.line} aria-hidden>
+        <span className={styles.blue}>GROWTH</span> WITH
+      </span>
+      {/* Rolling word: clipped to its line; the widest word reserves the width. */}
+      <span className={`${styles.line} ${styles.word}`} aria-hidden>
+        <span className={styles.ghost}>TECHNOLOGY.</span>
+        <AnimatePresence initial={false}>
+          <motion.span
+            key={word}
+            className={styles.roll}
+            initial={{ y: "105%" }}
+            animate={{ y: "0%" }}
+            exit={{ y: "-105%" }}
+            transition={{ type: "spring", stiffness: 260, damping: 18, mass: 0.9 }}
+          >
+            {WORDS[word]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
     </p>
   );
 }

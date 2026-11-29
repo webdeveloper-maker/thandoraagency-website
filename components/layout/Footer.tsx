@@ -24,7 +24,11 @@ function FooterLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** Footer (Figma "Desktop - 6"): columns on desktop, accordions on mobile. */
+/**
+ * Footer (Figma "Desktop - 6"): columns on desktop. Phones (Figma mobile):
+ * logo + name, tagline, Navigation and Services side by side, and the
+ * Connect links on one line at the foot.
+ */
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -35,10 +39,15 @@ export function Footer() {
     <footer ref={ref} className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/images/brand/logo-mark-white.avif")} alt="Thandora" width={39} height={36} />
+          <span className={styles.brandRow}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/images/brand/logo-mark-white.avif")} alt="Thandora" width={39} height={36} />
+            <span className={styles.brandName} aria-hidden>
+              THANDORA
+            </span>
+          </span>
           <p className={styles.tagline}>
-            {footer.tagline[0]}
+            {footer.tagline[0]}{" "}
             <br />
             {footer.tagline[1]}
           </p>

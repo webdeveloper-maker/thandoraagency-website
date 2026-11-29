@@ -168,7 +168,9 @@
   }
 }
 
-/* Mobile: accordion, horizontal titles, one open at a time */
+/* Mobile (Figma mobile home): accordion. The open card is 246 tall with
+   its title and copy at the top over a softened photo; closed cards are
+   58px bars with the label and a "+" button. */
 @media (max-width: 767px) {
   .cards {
     flex-direction: column;
@@ -179,12 +181,28 @@
 
   .card {
     flex: none;
-    height: 120px;
-    transition: height 400ms var(--ease-out);
+    height: 58px;
+    border-radius: 8px;
+    transition: height 450ms var(--ease-out);
   }
 
   .open {
-    height: 540px;
+    height: 246px;
+  }
+
+  .image,
+  .vision .image,
+  .open.mission .image,
+  .open.story .image {
+    transform: none;
+    transition:
+      filter 450ms var(--ease-out),
+      transform 600ms var(--ease-out);
+  }
+
+  .open .image {
+    filter: blur(5px) saturate(0.85);
+    transform: scale(1.08);
   }
 
   .shade,
@@ -192,40 +210,76 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    mask: none;
+    -webkit-mask: none;
+    background: rgba(40, 30, 20, 0.35);
   }
 
+  .open .shade {
+    background: linear-gradient(180deg, rgba(60, 45, 35, 0.45) 0%, rgba(60, 45, 35, 0.25) 100%);
+  }
+
+  /* Closed label: Inter SemiBold 22, white, centred in the bar */
   .vertical {
-    top: auto;
-    bottom: 24px;
+    top: 50%;
     left: 20px;
     width: auto;
-    font-size: 26px;
-    line-height: 1.2;
-    transform: none;
+    font-size: 22px;
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+
+  /* "+" button on the right of a closed bar */
+  .toggle::after {
+    content: "+";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #6b7280;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 400;
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .open .toggle::after {
+    opacity: 0;
   }
 
   .panel {
     left: 20px;
     right: 20px;
-    top: auto;
-    bottom: 24px;
+    top: 20px;
+    bottom: auto;
     width: auto;
     translate: none;
-    gap: 14px;
+    gap: 12px;
   }
 
   .label {
-    color: var(--white);
+    display: none;
   }
 
+  /* Inter Medium 22 / 1.25 */
   .title {
-    font-size: 24px;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 500;
   }
 
+  /* 14 / 17 */
   .body {
     max-width: none;
-    font-size: 16px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 17px;
   }
 }

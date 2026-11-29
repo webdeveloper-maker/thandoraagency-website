@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { BrandClose } from "@/components/sections/shared/BrandClose";
 import { GradientBanner } from "@/components/sections/shared/GradientBanner";
@@ -8,6 +10,13 @@ import { Statement } from "@/components/sections/home/Statement";
 import { Testimonials } from "@/components/sections/home/Testimonials";
 import { WhoWeAre } from "@/components/sections/shared/WhoWeAre";
 import { WhyChooseUs } from "@/components/sections/home/WhyChooseUs";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  description:
+    "Thandora is a Chennai brand-building and digital marketing agency. We help businesses stand out online with SEO, social media marketing, Google Ads, websites and creative branding.",
+  keywords: ["best digital marketing agency", "online marketing agency", "brand agency India"],
+});
 
 export default function HomePage() {
   return (
@@ -23,6 +32,7 @@ export default function HomePage() {
           </>
         }
         button={{ label: "Explore Services", href: "/services/" }}
+        hideOnMobile
       />
       <WhoWeAre />
       <Statement />
@@ -33,7 +43,7 @@ export default function HomePage() {
         eyebrow="Start Your Marketing Journey With Thandora"
         title={
           <>
-            You built something worth remembering.
+            You built something <span data-hl>worth remembering.</span>
             <br />
             Let&apos;s make sure people do.
           </>
@@ -41,6 +51,7 @@ export default function HomePage() {
         bodyWidth={793}
         button={{ label: "Contact us", href: "/contact/" }}
         art="scholar"
+        mobileBlue
       />
       <HowWeDoIt />
       <Testimonials />

@@ -7,7 +7,9 @@ export const enquirySchema = z.object({
   email: z.string().trim().min(1, "Please add your email.").email("That email doesn’t look right."),
   location: z.string().trim().optional(),
   service: z.string().min(1, "Choose the service you need."),
-  note: z.string().trim().min(10, "A line or two about your project helps us prepare."),
+  // No longer asked on the form (Figma: Name, Company, Email, Location,
+  // Service); kept so the sheet's columns stay the same.
+  note: z.string().trim().optional(),
   budget: z.string().optional(),
   timeline: z.string().optional(),
   /** Honeypot: hidden from people, so only bots fill it; the sheet script drops those. */
@@ -34,7 +36,9 @@ export async function sendEnquiry(data: Enquiry): Promise<void> {
     const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(data),
+      // The deployed sheet script requires a note; the form no longer asks
+      // for one, so send a placeholder.
+      body: JSON.stringify({ ...data, note: data.note || "(not provided)" }),
     });
     const reply = (await res.json().catch(() => null)) as { ok?: boolean } | null;
     if (!res.ok || !reply?.ok) throw new Error(`Enquiry failed (${res.status})`);
@@ -50,7 +54,7 @@ export async function sendEnquiry(data: Enquiry): Promise<void> {
     ["Budget", data.budget],
     ["Timeline", data.timeline],
   ];
-  const lines = [...details.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", data.note];
+  const lines = [...details.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), ...(data.note ? ["", data.note] : [])];
   const subject = encodeURIComponent(`New enquiry from ${data.name}`);
   const body = encodeURIComponent(lines.join("\n"));
   window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;

@@ -26,7 +26,8 @@ const END = 0.97;
  * normally; then only the card row pins (centred on screen) and scrolling
  * down moves it left, card by card. Keyboard arrows on the row scroll the
  * page to the matching card.
- * Mobile / reduced motion: a swipeable snap carousel; arrows move one card.
+ * Phones: the same pinned row (Figma mobile home), one square card at a time.
+ * Tablet / reduced motion: a swipeable snap carousel; arrows move one card.
  *
  * Hover (Figma hover state): the image zooms, the title grows slightly and a
  * white arrow button appears bottom-right, linking to the Services page.
@@ -37,7 +38,12 @@ export function ServicesCarousel() {
   const railRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const live = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)") && !reduce;
+  // Pinned on desktop and on phones (Figma mobile home); tablets keep the
+  // swipe carousel.
+  const live =
+    useMedia(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 767px) and (prefers-reduced-motion: no-preference)",
+    ) && !reduce;
   const [index, setIndex] = useState(0);
   const [travel, setTravel] = useState(0);
   const travelMV = useMotionValue(0);
@@ -72,6 +78,20 @@ export function ServicesCarousel() {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, [live, travel, travelMV]);
+
+  // Phones: the heading block sticks just above the pinned row (CSS reads
+  // its height), so the intro stays on screen while the cards slide.
+  const stageRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const sec = sectionRef.current;
+    if (!stage || !sec) return;
+    const set = () => sec.style.setProperty("--intro-h", `${stage.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, []);
 
   /** Row offset (0 → travel) that brings card i to the left margin. */
   const offsetFor = (i: number) => Math.min(i * step(), travelMV.get());
@@ -165,7 +185,7 @@ export function ServicesCarousel() {
       style={{ "--dark": dark } as unknown as MotionStyle}
       aria-labelledby="whatwedo-title"
     >
-      <div className={styles.stage}>
+      <div ref={stageRef} className={styles.stage}>
         <Mandala
           src={asset("/images/decor/union-whatwedo.svg")}
           width={442.643}
@@ -210,7 +230,7 @@ export function ServicesCarousel() {
       <div
         ref={pinRef}
         className={styles.pin}
-        style={live && travel ? { height: `calc(${Math.round(travel / (END - START))}px + 550 * var(--u))` } : undefined}
+        style={live && travel ? { height: `calc(${Math.round(travel / (END - START))}px + var(--rail-h))` } : undefined}
       >
         <div ref={railRef} className={styles.rail}>
           <motion.div

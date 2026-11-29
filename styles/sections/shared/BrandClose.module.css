@@ -80,3 +80,10 @@
     display: none;
   }
 }
+
+/* The Figma mobile home goes from "What they say" straight to the CTA. */
+@media (max-width: 767px) {
+  .home {
+    display: none;
+  }
+}

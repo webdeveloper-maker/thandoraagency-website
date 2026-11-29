@@ -10,8 +10,17 @@ import { ease } from "@/lib/motion";
 import styles from "@/styles/layout/Header.module.css";
 import { asset } from "@/lib/asset";
 
-/** Parse "rgb(a)(r, g, b[, a])" → [r, g, b, a], or null. */
+/**
+ * Parse "rgb(a)(r, g, b[, a])" or "color(srgb r g b[ / a])" (what the browser
+ * reports for color-mix() backgrounds, channels 0–1) → [r, g, b, a] in 0–255.
+ */
 const parseRgb = (value: string) => {
+  const c = value.match(/color\(srgb\s+([^)]+)\)/);
+  if (c) {
+    const [rgb, alpha] = c[1].split("/");
+    const [r, g, b] = rgb.trim().split(/\s+/).map((v) => Number(v) * 255);
+    return [r, g, b, alpha === undefined ? 1 : Number(alpha)] as const;
+  }
   const m = value.match(/rgba?\(([^)]+)\)/);
   if (!m) return null;
   const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
@@ -146,6 +155,9 @@ export function Header() {
           >
             <span />
             <span />
+            <em className={styles.menuLabel} aria-hidden>
+              {open ? "Close" : "Menu"}
+            </em>
           </button>
 
           <Link href="/" className={styles.logo} aria-label="Thandora — home">

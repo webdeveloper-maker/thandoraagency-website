@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactInfo } from "@/components/sections/contact/ContactInfo";
 import { ContactIntro } from "@/components/sections/contact/ContactIntro";
 import { EnquiryForm } from "@/components/sections/contact/EnquiryForm";
 import styles from "@/styles/pages/contact.module.css";
 import { asset } from "@/lib/asset";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Have something great in mind? We'd love to hear about it. Tell Thandora about your business goals.",
-};
+  path: "/contact/",
+  description:
+    "Have something great in mind? Tell Thandora about your business goals and get a reply within 24 hours. Digital marketing, branding and content enquiries from Chennai and beyond.",
+  keywords: ["contact Thandora", "hire a digital marketing agency", "marketing agency enquiry", "branding agency contact"],
+});
 
 export default function ContactPage() {
   return (

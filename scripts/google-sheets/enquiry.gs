@@ -17,7 +17,7 @@ function doPost(e) {
   try {
     const d = JSON.parse((e.postData && e.postData.contents) || "{}");
     if (d.website) return reply({ ok: true }); // spam bot: ignore
-    if (!d.name || !d.email || !d.note) return reply({ ok: false, error: "missing fields" });
+    if (!d.name || !d.email) return reply({ ok: false, error: "missing fields" });
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(TAB) || ss.insertSheet(TAB);

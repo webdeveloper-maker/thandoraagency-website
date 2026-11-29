@@ -107,6 +107,12 @@
   opacity: 0.28;
 }
 
+.stepNum,
+.phoneArrow,
+.hidden {
+  display: none !important;
+}
+
 .rowEnd {
   display: none;
 }
@@ -163,13 +169,17 @@
   }
 
   .stage {
-    --u: min(2px, calc(100vw / 1440), calc(100vh / 1115));
+    /* Fit 960 of the frame's height: everything drawn (the resting temple
+       on y 870, the row's titles) sits above it, so the scene doesn't shrink
+       on wide, short screens. */
+    --u: min(2px, calc(100vw / 1440), calc(100vh / 960));
     --s: max(1px, var(--u));
     --frame-x: max(0px, calc((100vw - 1440 * var(--u)) / 2));
     position: sticky;
     top: 0;
     height: 100vh;
     padding: 0;
+    /* the temple scene's unit, kept for children that switch to page scale */
   }
 
   /* Heading and copy at page scale, the same size and columns as the other
@@ -241,17 +251,17 @@
     height: 0;
   }
 
-  /* Progress: a hairline under the row that fills step by step. */
+  /* Progress (as on the Services page): a thin line across the very bottom
+     of the screen that fills over the whole sequence. */
   .progress {
     display: block;
     position: absolute;
-    left: calc(var(--frame-x) + 44 * var(--u));
-    top: calc(880 * var(--u));
-    width: calc(320 * var(--u));
-    height: calc(3 * var(--s));
-    border-radius: 2px;
-    background: var(--line);
-    overflow: hidden;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    height: 3px;
+    background: rgba(15, 25, 65, 0.08);
   }
 
   .progress span {
@@ -273,13 +283,17 @@
     pointer-events: none;
   }
 
+  /* Note (Figma frame: 498 down, beside the temple's middle). Its left edge
+     follows the intro copy above, which is at page scale, so the two always
+     line up; it never rises into the copy on short screens. */
   .note {
     position: absolute;
-    left: calc(var(--frame-x) + 779 * var(--u));
-    top: calc(498 * var(--u));
-    width: calc(400 * var(--u));
+    left: calc(var(--inset) + 617 * var(--page-u));
+    top: max(calc(498 * var(--u)), calc(330 * var(--page-u)));
+    /* text at the copy's scale */
+    width: calc(400 * var(--page-u));
     margin: 0;
-    font-size: calc(20 * var(--u));
+    font-size: calc(20 * var(--page-u));
   }
 
   /* Curly arrow: 196 x 116 at left 631 / top 602 (mirrored) */
@@ -301,5 +315,140 @@
 
   .row {
     grid-auto-columns: min(44vw, 400px);
+  }
+}
+
+/*
+ * Phones (Figma mobile home): the desktop scene at phone size. The stage
+ * (760 tall, in --m = 1/390 of the width) holds with the end of the intro
+ * still under the header; the temple rests at the left with the note and
+ * its arrow, then splits into the five stages (316 wide, 29 apart) which
+ * walk left until step 5 stands centred. --u maps the scene's Figma px so
+ * a 583 column is 316.
+ */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    --m: calc(100vw / 390);
+    --page-u: var(--u);
+    height: 400svh;
+  }
+
+  .stage {
+    --u: calc(100vw * 316 / 583 / 390);
+    position: sticky;
+    top: calc(100svh - 863 * var(--m));
+    height: calc(760 * var(--m));
+    padding: 0;
+  }
+
+  .intro {
+    --u: var(--page-u);
+    padding: calc(24 * var(--m)) 25px 0;
+    row-gap: 16px;
+  }
+
+  .copy {
+    font-size: 14.5px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  .rowWrap {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .row {
+    position: absolute;
+    left: calc(37 * var(--m));
+    top: calc(264 * var(--m));
+    grid-auto-columns: calc(583 * var(--u));
+    column-gap: calc(60 * var(--u));
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    will-change: transform;
+  }
+
+  .figure {
+    height: calc(592 * var(--u));
+    aspect-ratio: auto;
+  }
+
+  .figure img {
+    width: 100%;
+    max-height: none;
+  }
+
+  .stepNum {
+    display: inline;
+    margin-right: 4px;
+    font-size: 0.8em;
+    color: var(--blue-600);
+  }
+
+  .stepPrefix {
+    display: none;
+  }
+
+  .col h3 {
+    margin-top: calc(30 * var(--m));
+    padding-left: calc(14 * var(--m));
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .col p {
+    margin-top: 6px;
+    padding: 0 calc(30 * var(--m)) 0 calc(14 * var(--m));
+    font-size: 12.5px;
+    line-height: 16px;
+    color: #555;
+  }
+
+  .rowEnd {
+    display: block;
+    position: absolute;
+    left: calc(353 * var(--m));
+    top: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .temple {
+    display: none;
+  }
+
+  .noteWrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .note {
+    position: absolute;
+    left: calc(22 * var(--m));
+    top: calc(674 * var(--m));
+    width: calc(200 * var(--m));
+    margin: 0;
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .arrow {
+    display: none;
+  }
+
+  /* Curve from the temple's right foot down to the note: 62 x 96 at 300 / 600 */
+  .phoneArrow {
+    display: block;
+    position: absolute;
+    left: calc(300 * var(--m));
+    top: calc(600 * var(--m));
+    width: calc(62 * var(--m));
+    height: calc(96 * var(--m));
+    color: #111;
   }
 }

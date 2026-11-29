@@ -20,7 +20,7 @@ import styles from "@/styles/sections/services/ServicesShowcase.module.css";
  *   1. the glow and the photo card (big title) blur in;
  *   2. its floating UI cards appear one at a time around it;
  *   3. the photo blurs, the title drops to a small caption bottom-left and
- *      the card's services appear as pills, one by one;
+ *      the card's services appear as pills, all together;
  *   4. the scene blurs away and the next card arrives.
  * Mobile / reduced motion: each card stacks with its services listed below.
  */
@@ -97,7 +97,7 @@ const T = {
   blur: [0.4, 0.52],
   caption: [0.46, 0.56],
   pillsFrom: 0.52,
-  pillStep: 0.055,
+  pillStep: 0, // all the service pills appear together
   out: [0.88, 0.98],
 } as const;
 
@@ -226,7 +226,7 @@ function SceneView({ scene, index, count, p }: { scene: Scene; index: number; co
 
 function Pill({ name, index, count, order, p }: { name: string; index: number; count: number; order: number; p: MotionValue<number> }) {
   const a = T.pillsFrom + order * T.pillStep;
-  const vis = useStep(p, index, count, a, a + 0.08);
+  const vis = useStep(p, index, count, a, a + 0.1);
   const x = useTransform(vis, (v) => (1 - v) * -24);
   const filter = useTransform(vis, (v) => `blur(${(1 - v) * 8}px)`);
   return (

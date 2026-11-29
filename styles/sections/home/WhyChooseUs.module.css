@@ -1,4 +1,10 @@
 /* Desktop - 35: 1440 x 1115 (Default state positions) */
+/* Phones only (the shared button sets its own display, so match it with a
+   more specific selector). */
+.head .mobileCta {
+  display: none;
+}
+
 .section {
   position: relative;
   z-index: 1; /* the sculptures stand in front of the banner below */
@@ -235,6 +241,7 @@
  */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .pin {
+    --band-h: calc(692 * var(--u));
     position: relative;
   }
 
@@ -249,16 +256,18 @@
     clip-path: inset(0 0 calc(-110 * var(--u)) 0);
   }
 
+  /* Sculptures 15% larger than before (reference): sage 487 x 674,
+     young 643 x 707, still standing 110 below the band and fading out. */
   .sage {
     bottom: calc(-110 * var(--u));
-    width: calc(423.7 * var(--u));
-    height: calc(585.8 * var(--u));
+    width: calc(487 * var(--u));
+    height: calc(674 * var(--u));
   }
 
   .young {
     bottom: calc(-110 * var(--u));
-    width: calc(559.5 * var(--u));
-    height: calc(614.6 * var(--u));
+    width: calc(643 * var(--u));
+    height: calc(707 * var(--u));
   }
 
   .sage,
@@ -267,32 +276,180 @@
     mask: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
 
-  /* Cards at 480 (Figma's are 582: too large on screen), text scaled with
-     them, set a little lower in the band so they sit between the sculptures. */
+  /* Cards at Figma's full 582 (text at Figma size), near the band's top. */
   .viewport {
-    top: calc(56 * var(--u));
+    left: calc(384 * var(--u));
+    top: calc(20 * var(--u));
+  }
+
+  /* Fade (reference): the photo itself blurs progressively towards the
+     foot (a backdrop blur masked in from ~45% down), under a warm dark-grey
+     tint, so the picture still reads through behind the text instead of
+     turning flat black. */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    backdrop-filter: blur(calc(16 * var(--s)));
+    -webkit-backdrop-filter: blur(calc(16 * var(--s)));
+    -webkit-mask: linear-gradient(to bottom, transparent 42%, #000 72%);
+    mask: linear-gradient(to bottom, transparent 42%, #000 72%);
+    pointer-events: none;
+  }
+
+  .card::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 22, 21, 0) 62%,
+      rgba(24, 22, 21, 0.08) 75%,
+      rgba(24, 22, 21, 0.3) 86%,
+      rgba(24, 22, 21, 0.55) 100%
+    );
+  }
+}
+
+/*
+ * Phones (Figma mobile home): heading, copy and a centred Explore Services
+ * button; below, a 385px band with 300px square cards (text at the top) and
+ * the two sculptures standing in front of its lower corners. The heading and
+ * band hold still together while the cards slide across, card by card.
+ */
+@media (max-width: 767px) {
+  .head {
+    padding: 64px 25px 0;
+  }
+
+  .copy {
+    font-size: 14.5px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+
+  .head .mobileCta {
+    display: inline-flex;
+    justify-self: center;
+    margin-top: 28px;
+    min-height: 0;
+    height: 47px;
+    padding: 0 24px;
+    font-size: 16px;
+    box-shadow: 0 8px 24px rgba(49, 92, 255, 0.3);
   }
 
   .card {
-    width: calc(480 * var(--u));
-    height: calc(480 * var(--u));
-    min-width: 0;
-    min-height: 0;
+    width: 300px;
+    height: 300px;
+    border-radius: 8px;
+  }
+
+  /* Same fade as desktop (photo blurs under a warm dark-grey tint), mirrored
+     to the top where the phone layout puts the text. */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    -webkit-mask: linear-gradient(to top, transparent 42%, #000 72%);
+    mask: linear-gradient(to top, transparent 42%, #000 72%);
+    pointer-events: none;
+  }
+
+  .card::after {
+    background: linear-gradient(
+      to top,
+      rgba(24, 22, 21, 0) 62%,
+      rgba(24, 22, 21, 0.08) 75%,
+      rgba(24, 22, 21, 0.3) 86%,
+      rgba(24, 22, 21, 0.55) 100%
+    );
   }
 
   .cardText {
-    left: calc(36 * var(--u));
-    right: calc(34 * var(--u));
-    bottom: calc(36 * var(--u));
-    gap: calc(18 * var(--u));
+    top: 22px;
+    left: 25px;
+    right: 22px;
+    bottom: auto;
+    gap: 14px;
   }
 
   .cardText h3 {
-    font-size: calc(52 * var(--u));
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
   }
 
   .cardText p {
-    font-size: calc(19 * var(--u));
-    line-height: 1.7;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400 !important;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  /* --band-top: where the band holds (low on the screen, but never pushing
+     the heading under the header). */
+  .section {
+    --m-band: 385px;
+    --band-top: max(calc(80px + var(--intro-h, 0px)), calc(100svh - 446px));
+  }
+
+  .top {
+    position: sticky;
+    top: calc(var(--band-top) - var(--intro-h, 0px));
+    z-index: 3;
+    margin-bottom: var(--m-band);
+    padding-bottom: 24px;
+    background: var(--white);
+  }
+
+  .pin {
+    --band-h: var(--m-band);
+    position: relative;
+    margin-top: calc(-1 * var(--m-band));
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--band-top);
+    height: var(--m-band);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .viewport {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20px;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .strip {
+    gap: 24px;
+    padding: 0 45px;
+  }
+
+  .sage,
+  .young {
+    display: block;
+    bottom: 0;
+  }
+
+  /* Sage: 173 x 240 at left -33; young: 214 x 235 at right -30 */
+  .sage {
+    left: -33px;
+    width: 173px;
+    height: 240px;
+  }
+
+  .young {
+    right: -30px;
+    width: 214px;
+    height: 235px;
   }
 }

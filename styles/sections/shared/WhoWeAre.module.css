@@ -87,3 +87,43 @@
     line-height: 1.6;
   }
 }
+
+/* Phones (Figma mobile home): 44px title, 14.5 / 20 copy, no button; the
+   cards run 29px into the blue statement below. */
+@media (max-width: 767px) {
+  .section {
+    padding: 8px 0 72px;
+  }
+
+  .home {
+    z-index: 2;
+    margin-bottom: -29px;
+    padding-bottom: 0;
+  }
+
+  .intro {
+    padding: 0 25px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+
+  .copy {
+    font-size: 14.5px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #111;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .cards,
+  .cardsTight {
+    margin-top: 20px;
+    padding: 0 25px;
+  }
+}

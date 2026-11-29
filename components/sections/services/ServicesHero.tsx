@@ -65,14 +65,6 @@ export function ServicesHero() {
         <GridDecor className={styles.grid} style={{ left: u(23), top: u(108) }} />
 
         <motion.div className={styles.copy} style={y(text)}>
-          <motion.p
-            className={styles.eyebrow}
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={t(0, 0.6)}
-          >
-            Services
-          </motion.p>
           <h1 id="services-hero-title" className={styles.title}>
             {LINES.map((line, i) => (
               <span key={i} className={styles.line}>

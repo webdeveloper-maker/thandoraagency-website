@@ -76,3 +76,41 @@
     margin: 24px 0 0 auto;
   }
 }
+
+/* Phones (Figma mobile home): text on the left (20 / 25, 185 wide), the VR
+   bust standing in the bottom-right corner beside it. The band starts 29px
+   under the last "Who are we" card, which overlaps it. */
+@media (max-width: 767px) {
+  .section {
+    display: block;
+    padding: 63px 0 44px;
+  }
+
+  .copy {
+    padding: 0 25px;
+  }
+
+  .text {
+    width: 185px;
+    max-width: none;
+    margin-bottom: 37px;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: -0.02em;
+  }
+
+  .copy a {
+    min-height: 0;
+    height: 41px;
+    padding: 0 18px 0 22px;
+    font-size: 15px;
+  }
+
+  .art {
+    position: absolute;
+    right: -24px;
+    bottom: 0;
+    width: 236px;
+    margin: 0;
+  }
+}

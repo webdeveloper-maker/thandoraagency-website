@@ -352,6 +352,7 @@
 
   /* Tall enough for the scroll distance (inline height, set in JS). */
   .pin {
+    --rail-h: calc(550 * var(--u));
     position: relative;
   }
 
@@ -364,5 +365,122 @@
 
   .card {
     min-height: 0;
+  }
+}
+
+/*
+ * Phones (Figma mobile home): black section; heading, copy and a centred
+ * button, then the row of 298px square cards pins low on the screen (the
+ * intro stays in view above it) and scrolling slides it left card by card
+ * until the last card meets the right margin. Kept last.
+ */
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 0 0;
+  }
+
+  .intro {
+    padding: 0 25px;
+  }
+
+  .copy {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+
+  .actions {
+    justify-content: center;
+    margin: 28px 0 0;
+  }
+
+  .actions .cta {
+    min-height: 0;
+    height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+
+  .card {
+    aspect-ratio: 1;
+    border-radius: 8px;
+  }
+
+  .card img {
+    object-position: 68% 100%;
+  }
+
+  /* Title and copy at the top over a soft dark wash */
+  .cardShade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
+  }
+
+  .cardText {
+    top: 22px;
+    left: 18px;
+    right: 18px;
+    bottom: auto;
+    gap: 10px;
+  }
+
+  .cardText h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .cardText p {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .cardGo {
+    right: 14px;
+    bottom: 14px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    margin-top: 0;
+    padding: 0 24px;
+    grid-auto-columns: 298px;
+    column-gap: 30px;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: default;
+    will-change: transform;
+  }
+
+  .pin {
+    --rail-h: var(--m-rail);
+    position: relative;
+    margin-top: calc(-1 * var(--m-rail));
+  }
+
+  /* The intro sticks just above the row so both hold still together. Its
+     bottom margin (the row's height + gap) ends its stick at the same moment
+     the row's ends; the row's negative top margin cancels it in the layout. */
+  .section {
+    --m-rail: 330px;
+  }
+
+  .stage {
+    position: sticky;
+    top: calc(max(96px, 100svh - 440px) - 36px - var(--intro-h, 0px));
+    z-index: 2;
+    margin-bottom: calc(var(--m-rail) + 36px);
+  }
+
+  .rail {
+    position: sticky;
+    top: max(96px, calc(100svh - 440px));
+    overflow: hidden;
+    padding-bottom: 32px;
+  }
+
+  .dots {
+    display: none;
   }
 }

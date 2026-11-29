@@ -114,3 +114,37 @@
     margin-left: -6%;
   }
 }
+
+/* Phones (Figma mobile home): 13px lead, 40px title, a small LET'S TALK pill. */
+@media (max-width: 767px) {
+  .copy {
+    padding: 32px 25px 24px;
+  }
+
+  .lead {
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+  }
+
+  .title {
+    margin-top: 22px;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .button {
+    margin-top: 18px;
+    width: auto;
+    min-width: 131px;
+    max-width: none;
+    height: 41px;
+    min-height: 0;
+    padding: 0 22px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--blue-600);
+  }
+}

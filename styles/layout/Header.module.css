@@ -4,14 +4,15 @@
 .header {
   --fg: var(--black-950);
   --fg-active: var(--blue-600);
-  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.12);
 
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
   display: flex;
   align-items: center;
-  height: calc(calc(88 * var(--s)) + env(safe-area-inset-top));
+  /* Always the compact (scrolled) height. */
+  height: calc(calc(64 * var(--s)) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(clamp(20px, 3.333vw, 48px), calc(48 * var(--u))) 0;
   transition:
     height var(--dur-base) var(--ease-out),
@@ -22,33 +23,46 @@
 /* The glass: one blur + tint layer that runs a little past the header and is
    masked to fade out, so there is no edge or line at the bottom. It lives on
    a pseudo-element so the mask doesn't fade the logo and nav too. */
-.header::before {
+/* Progressive blur (reference): two blur layers, the stronger one only at
+   the very top, each masked to fade out, so the page behind melts from a
+   heavy blur into sharp focus with no edge and no tint band. */
+.header::before,
+.header::after {
   content: "";
   position: absolute;
-  inset: 0 0 -40px;
+  left: 0;
+  right: 0;
+  top: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--glass-bg) 0%, transparent 100%);
-  backdrop-filter: blur(calc(16 * var(--s))) saturate(1.6);
-  -webkit-backdrop-filter: blur(calc(16 * var(--s))) saturate(1.6);
-  mask-image: linear-gradient(180deg, #000 0%, #000 35%, rgba(0, 0, 0, 0.6) 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, rgba(0, 0, 0, 0.6) 65%, transparent 100%);
   transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.header::before {
+  bottom: -36px;
+  background: linear-gradient(180deg, var(--glass-bg) 0%, transparent 100%);
+  backdrop-filter: blur(calc(10 * var(--s))) saturate(1.3);
+  -webkit-backdrop-filter: blur(calc(10 * var(--s))) saturate(1.3);
+  mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 100%);
+}
+
+.header::after {
+  bottom: 0;
+  backdrop-filter: blur(calc(26 * var(--s)));
+  -webkit-backdrop-filter: blur(calc(26 * var(--s)));
+  mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 100%);
 }
 
 .header[data-theme="dark"] {
   --fg: var(--white);
   --fg-active: #8ec5ff;
-  --glass-bg: rgba(10, 14, 30, 0.3);
+  --glass-bg: rgba(10, 14, 30, 0.12);
 }
 
 .compact {
   height: calc(calc(64 * var(--s)) + env(safe-area-inset-top));
-  --glass-bg: rgba(255, 255, 255, 0.6);
-}
-
-.compact[data-theme="dark"] {
-  --glass-bg: rgba(10, 14, 30, 0.45);
 }
 
 /* Theme-aware logo */
@@ -105,8 +119,8 @@
 
 .logo {
   display: block;
-  width: calc(200 * var(--s));
-  height: calc(50 * var(--s));
+  width: calc(168 * var(--s));
+  height: calc(42 * var(--s));
   transition:
     width var(--dur-base) var(--ease-out),
     height var(--dur-base) var(--ease-out);
@@ -202,7 +216,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    min-height: calc(50 * var(--s));
+    min-height: calc(42 * var(--s));
   }
 
   .compact .inner {
@@ -278,7 +292,8 @@
 }
 
 /* Open menu: the header floats transparently above the navy panel */
-.header[data-open]::before {
+.header[data-open]::before,
+.header[data-open]::after {
   opacity: 0;
 }
 
@@ -373,5 +388,50 @@
 
   .actions {
     display: none;
+  }
+}
+
+.menuLabel {
+  display: none;
+}
+
+/* Phones (Figma mobile): a blue MENU pill instead of the burger lines. */
+@media (max-width: 767px) {
+  .burger {
+    width: auto;
+    height: 40px;
+    margin: 0;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--blue-600);
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+
+  .burger span {
+    display: none;
+  }
+
+  .menuLabel {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .header[data-open] .burger {
+    background: var(--white);
+  }
+
+  .header[data-open] .menuLabel {
+    color: var(--navy-900);
+  }
+
+  .logo,
+  .compact .logo {
+    width: 132px;
+    height: 33px;
   }
 }

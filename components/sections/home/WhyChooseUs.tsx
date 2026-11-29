@@ -4,6 +4,7 @@ import { motion, useInView, useReducedMotion, useScroll, useTransform } from "mo
 import { useLayoutEffect, useRef, useState } from "react";
 import { whyReasons } from "@/content/home";
 import { GridDecor } from "@/components/ui/Decor";
+import { PillButton } from "@/components/ui/PillButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ease, scrollRange } from "@/lib/motion";
@@ -19,7 +20,9 @@ import { asset } from "@/lib/asset";
  * 1115) pins to the bottom of the screen, so the sculptures stand on its
  * edge as in Figma. They slide in as the band appears; then the six reason
  * cards scroll sideways between them.
- * Mobile / reduced motion: a swipeable card row.
+ * Phones: the same idea (Figma mobile home): the heading holds above the
+ * band while the cards slide across between the sculptures.
+ * Tablet / reduced motion: a swipeable card row.
  *
  * Images load eagerly (low priority): the stage clips them with overflow:hidden
  * while they slide in, and native lazy-loading never fires for clipped images,
@@ -29,8 +32,26 @@ export function WhyChooseUs() {
   const pinRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLUListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  // Phones: the heading sticks above the band (CSS reads its height).
+  useLayoutEffect(() => {
+    const top = topRef.current;
+    const sec = sectionRef.current;
+    if (!top || !sec) return;
+    const set = () => sec.style.setProperty("--intro-h", `${top.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(top);
+    return () => ro.disconnect();
+  }, []);
   const reduce = useReducedMotion();
-  const pinned = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+  // Pinned on desktop and on phones (Figma mobile home); tablets swipe.
+  const pinned = useMedia(
+    "(min-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 767px) and (prefers-reduced-motion: no-preference)",
+  );
+  const phone = useMedia("(max-width: 767px)");
   const live = pinned && !reduce;
   const [travel, setTravel] = useState(0);
 
@@ -39,19 +60,25 @@ export function WhyChooseUs() {
       const strip = stripRef.current;
       if (!strip) return;
       // The row ends with the last card centred between the two sculptures
-      // (sage's right edge at frame x 424, young's left at 881), not tucked
-      // behind the right one. Cards are 480 Figma px wide on desktop.
+      // (sage's right edge at frame x 460, young's left at 890), not tucked
+      // behind the right one. Cards are 582 Figma px wide on desktop.
       const lastCard = strip.lastElementChild as HTMLElement | null;
       const viewport = strip.parentElement;
       if (!lastCard || !viewport) return;
-      const unit = lastCard.offsetWidth / 480; // px per Figma px
+      // Phones: each card in turn comes to where the first one starts.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const first = strip.firstElementChild as HTMLElement;
+        setTravel(Math.max(0, lastCard.offsetLeft - first.offsetLeft));
+        return;
+      }
+      const unit = lastCard.offsetWidth / 582; // px per Figma px
       const lastLeft = viewport.getBoundingClientRect().left + lastCard.offsetLeft;
-      setTravel(Math.max(0, lastLeft - ((424 + 881) / 2 - 240) * unit));
+      setTravel(Math.max(0, lastLeft - ((460 + 890) / 2 - 291) * unit));
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [live, travel]);
+  }, [live, travel, phone]);
 
   const { scrollY } = useScroll();
   // Read live from the layout on each scroll frame: sections above can change
@@ -87,8 +114,8 @@ export function WhyChooseUs() {
   });
 
   return (
-    <section className={styles.section} aria-labelledby="why-title">
-      <div className={styles.top}>
+    <section ref={sectionRef} className={styles.section} aria-labelledby="why-title">
+      <div ref={topRef} className={styles.top}>
         <GridDecor style={{ left: u(-193), top: u(72) }} />
         <GridDecor style={{ left: u(838), top: u(-271) }} />
 
@@ -101,13 +128,17 @@ export function WhyChooseUs() {
               online presence and move towards their goals.
             </p>
           </Reveal>
+          {/* Phones only (Figma mobile home). */}
+          <PillButton href="/services/" className={styles.mobileCta}>
+            Explore Services
+          </PillButton>
         </div>
       </div>
 
       <div
         ref={pinRef}
         className={styles.pin}
-        style={live ? { height: `calc(692 * var(--u) + ${Math.round(travel * 1.1)}px)` } : undefined}
+        style={live ? { height: `calc(var(--band-h) + ${Math.round(travel * 1.1)}px)` } : undefined}
       >
         <div ref={railRef} className={styles.stage}>
           <motion.div className={styles.viewport} {...enter({ opacity: 0, y: 80 }, 0.3)}>

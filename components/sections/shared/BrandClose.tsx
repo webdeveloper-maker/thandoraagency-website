@@ -11,7 +11,7 @@ import { asset } from "@/lib/asset";
  */
 export function BrandClose({ variant = "home" }: { variant?: "home" | "about" }) {
   return (
-    <section className={`${styles.section} ${variant === "about" ? styles.about : ""}`} aria-labelledby="close-title">
+    <section className={`${styles.section} ${variant === "about" ? styles.about : styles.home}`} aria-labelledby="close-title">
       <Mandala
         src={asset("/images/decor/union-close.svg")}
         width={724.033}

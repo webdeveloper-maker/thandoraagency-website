@@ -18,10 +18,15 @@ type Props = {
   button: { label: string; href: string; rounded?: boolean };
   art?: "symbol" | "scholar";
   id?: string;
+  /** Leave the banner out on phones (the mobile home folds it into the hero). */
+  hideOnMobile?: boolean;
+  /** Phones: the flat blue block of the Figma mobile home (title highlight in
+   *  navy: mark it with <span data-hl>). */
+  mobileBlue?: boolean;
 };
 
 /** Navy gradient banner with drifting blue glows (Figma "Banner"). */
-export function GradientBanner({ shape = "notch-bottom", eyebrow, title, body, bodyWidth = 920, button, art = "symbol", id }: Props) {
+export function GradientBanner({ shape = "notch-bottom", eyebrow, title, body, bodyWidth = 920, button, art = "symbol", id, hideOnMobile, mobileBlue }: Props) {
   const reduce = useReducedMotion();
   const canHover = useCanHover();
   const mx = useMotionValue(0);
@@ -36,7 +41,7 @@ export function GradientBanner({ shape = "notch-bottom", eyebrow, title, body, b
   return (
     <section
       id={id}
-      className={`${styles.banner} ${shape === "notch-top" ? styles.flip : ""} ${eyebrow ? styles.withEyebrow : ""}`}
+      className={`${styles.banner} ${shape === "notch-top" ? styles.flip : ""} ${eyebrow ? styles.withEyebrow : ""} ${hideOnMobile ? styles.hideOnMobile : ""} ${mobileBlue ? styles.mobileBlue : ""}`}
       onPointerMove={onMove}
       onPointerLeave={() => mx.set(0)}
     >

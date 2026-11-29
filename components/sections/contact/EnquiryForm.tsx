@@ -68,7 +68,7 @@ export function EnquiryForm() {
   } = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema),
     mode: "onTouched",
-    defaultValues: { service: "", budget: "", timeline: "" },
+    defaultValues: { service: "" },
   });
 
   const figureSrc = asset("/images/contact/contact-figure.avif");
@@ -228,31 +228,6 @@ export function EnquiryForm() {
                       Service Type
                     </option>
                     {enquiryOptions.service.map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label="Note / Description" id={id("note")} error={errors.note} full>
-                  <textarea
-                    className={`${styles.input} ${styles.textarea}`}
-                    placeholder="Tell us about your project, goals, and timeline..."
-                    rows={5}
-                    {...a11y("note")}
-                    {...register("note")}
-                  />
-                </Field>
-                <Field label="Budget Range" id={id("budget")} error={errors.budget}>
-                  <select className={`${styles.input} ${styles.select}`} {...a11y("budget")} {...register("budget")}>
-                    <option value="">Budget Range</option>
-                    {enquiryOptions.budget.map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label="Timeline" id={id("timeline")} error={errors.timeline}>
-                  <select className={`${styles.input} ${styles.select}`} {...a11y("timeline")} {...register("timeline")}>
-                    <option value="">Timeline</option>
-                    {enquiryOptions.timeline.map((o) => (
                       <option key={o}>{o}</option>
                     ))}
                   </select>

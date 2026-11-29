@@ -229,3 +229,78 @@
     display: none;
   }
 }
+
+@media (max-width: 767px) {
+  .hideOnMobile {
+    display: none;
+  }
+}
+
+/* Phones, home (Figma mobile home): a flat blue block, 384 tall. Title
+   21 / 29 at the top (highlight in navy), Contact us bottom-left, the
+   scholar standing on the bottom-right. */
+@media (max-width: 767px) {
+  .mobileBlue,
+  .mobileBlue.flip {
+    display: block;
+    height: 384px;
+    padding: 43px 25px 0;
+    overflow: hidden;
+  }
+
+  .mobileBlue .bg {
+    -webkit-mask: none;
+    mask: none;
+    transform: none;
+    background: #2647f6;
+  }
+
+  .mobileBlue .glow,
+  .mobileBlue .eyebrow {
+    display: none;
+  }
+
+  .mobileBlue .copy {
+    position: static;
+    gap: 0;
+  }
+
+  .mobileBlue .text {
+    position: relative;
+    z-index: 3;
+    filter: none;
+  }
+
+  .mobileBlue .title {
+    font-size: 21px;
+    line-height: 29px;
+    letter-spacing: -0.01em;
+  }
+
+  .mobileBlue .title [data-hl] {
+    color: var(--navy-900);
+  }
+
+  .mobileBlue .actions {
+    position: absolute;
+    left: 24px;
+    bottom: 25px;
+    z-index: 3;
+  }
+
+  .mobileBlue .actions a {
+    min-height: 0;
+    height: 41px;
+    padding: 0 18px 0 24px;
+    font-size: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .mobileBlue .scholar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 318px;
+    margin: 0;
+  }
+}

@@ -107,10 +107,12 @@
   mask: linear-gradient(to bottom, transparent 0%, #000 30%);
 }
 
+/* Logo rows start just past the architect's tablet (his picture ends at
+   742), so no card sits under the art. */
 .rows {
   position: absolute;
-  left: calc(578 * var(--u));
-  top: calc(286 * var(--u));
+  left: calc(772 * var(--u)); /* the copy column's left edge */
+  top: calc(296 * var(--u));
   z-index: 2;
   display: flex;
   flex-direction: column;
@@ -124,15 +126,16 @@
 }
 
 .rowOffset {
-  margin-left: calc(114 * var(--u));
+  margin-left: calc(50 * var(--u));
 }
 
-/* Logo card: 318 x 179, radius 5, white 10% */
+/* Logo card: 290 x 163 (a little under Figma's 318 x 179 so both rows fit
+   beside the architect), radius 5, white 10% */
 .card {
   display: grid;
   place-items: center;
-  width: calc(318 * var(--u));
-  height: calc(179 * var(--u));
+  width: calc(290 * var(--u));
+  height: calc(163 * var(--u));
   flex: none;
   border-radius: calc(5 * var(--s));
   background: rgba(255, 255, 255, 0.1);
@@ -219,5 +222,37 @@
   .figure,
   .pillar {
     display: none;
+  }
+}
+
+/* Phones (Figma mobile home): black band, clutch + Trustpilot first. */
+@media (max-width: 767px) {
+  .section {
+    background: #000;
+    padding-bottom: 48px;
+  }
+
+  .head {
+    padding: 48px 25px 0;
+  }
+
+  .copy {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    margin: 28px 25px 0;
+    gap: 12px;
+  }
+
+  .row {
+    gap: 12px;
+  }
+
+  .row:nth-child(2) {
+    order: -1;
   }
 }
