@@ -15,9 +15,15 @@ export function ServicesInAction() {
         <p className={styles.eyebrow}>Services in Action</p>
         <Reveal>
           <h2 id="work-title" className={styles.title}>
-            See how the system works
-            <br />
-            in real projects.
+            <span className={styles.desk}>
+              See how the system works
+              <br />
+              in real projects.
+            </span>
+            {/* Phones (Figma mobile services): title case, "Real Projects." blue. */}
+            <span className={styles.phone}>
+              See How The System Works In <span className="t-blue">Real Projects.</span>
+            </span>
           </h2>
         </Reveal>
       </div>
@@ -38,7 +44,7 @@ export function ServicesInAction() {
 
       <div className={styles.actions}>
         {/* TODO: point to the blog once it exists. */}
-        <PillButton href="/contact/" variant="white" size="sm">
+        <PillButton href="/contact/" variant="white" size="sm" className={styles.allBlogs}>
           All blogs
         </PillButton>
       </div>

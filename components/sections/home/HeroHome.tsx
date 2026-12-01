@@ -11,8 +11,6 @@ import {
 } from "motion/react";
 import { useRef, useState, type PointerEvent } from "react";
 import { PillButton } from "@/components/ui/PillButton";
-import { ScrollCue } from "@/components/ui/ScrollCue";
-import { socials } from "@/content/site";
 import { TypingLoop } from "@/components/ui/TypingLoop";
 import { ease, scrollRange } from "@/lib/motion";
 import { useMedia } from "@/lib/useMedia";
@@ -189,22 +187,6 @@ export function HeroHome() {
           <motion.div className={styles.typing} style={live ? { y: typeY } : undefined}>
             <TypingLoop active={!mobile} />
           </motion.div>
-          {/* Socials under the headline and the scroll cue (Figma). */}
-          <motion.ul className={styles.socials} style={live ? { y: typeY } : undefined}>
-            {socials.map((s) => (
-              <li key={s.id}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={live ? undefined : -1}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.icon} alt="" width={s.iconSize.w} height={s.iconSize.h} loading="lazy" />
-                  <span className={styles.handle}>
-                    <span className={styles.handleLabel}>{s.label}</span>
-                    <span className={styles.handleValue}>{s.handle}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </motion.ul>
-          <ScrollCue className={styles.scrollCue} />
           {/* King at his desk with the stone bust behind (Figma). */}
           <div className={styles.figures}>
             <motion.img

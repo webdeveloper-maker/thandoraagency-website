@@ -152,21 +152,6 @@
   z-index: 2;
 }
 
-/* Scroll cue: bottom right of the frame (Figma: mouse at top ~800, "Scroll"
-   ending 20 in from the right). The cue inside is absolute; this box places it. */
-.scrollCue {
-  position: absolute;
-  right: calc(105 * var(--u));
-  top: calc(795 * var(--u));
-  z-index: 2;
-}
-
-@media (max-width: 1023px) {
-  .scrollCue {
-    display: none;
-  }
-}
-
 /* Desktop: the whole 1440 x 945 frame fits the screen (width or height,
    whichever is tighter) and is centred in the window. */
 @media (min-width: 1024px) {
@@ -176,7 +161,15 @@
     height: calc(945 * var(--u));
   }
 
+  /* --right: the shared right edge of the headline and the note, lined up
+     with the header's right edge (the Let's talk pill): the header's side
+     padding, or the 1280 content column if wider, less the frame's own
+     offset in the window. */
   .frame {
+    --edge: max(clamp(20px, 3.333vw, 48px), min(96px, 3.3333vw), calc((100vw - var(--content)) / 2));
+    /* the frame's offset from the window's left edge */
+    --offset: calc((100vw - 1440 * var(--u)) / 2);
+    --right: calc(var(--edge) - var(--offset));
     width: calc(1440 * var(--u));
     height: 100%;
     margin: 0 auto;
@@ -184,7 +177,7 @@
 
   .copy {
     position: absolute;
-    left: calc(469 * var(--u));
+    right: var(--right);
     top: calc(127.2 * var(--u));
     white-space: nowrap;
   }
@@ -198,12 +191,22 @@
     letter-spacing: -0.06em;
   }
 
+  /* Note: a 380-wide block just above the front pavilion's roof, starting
+     right after the arrow's tail (Figma: left 988, 68 right of the arrow).
+     Measured from the window's left edge, like the temple, so note, arrow
+     and roof stay together at any window size. */
   .note {
     position: absolute;
-    left: calc(988 * var(--u));
+    left: calc(988 * var(--u) - var(--offset));
     top: calc(462.5 * var(--u));
     width: calc(380 * var(--u));
     font-size: calc(20 * var(--u));
+  }
+
+  /* Arrow: Figma x 920 from the window's left edge, as the temple is, so its
+     tip lands on the front pavilion's roof at any window size. */
+  .arrow {
+    left: calc(920 * var(--u) - var(--offset));
   }
 }
 
@@ -256,5 +259,113 @@
     left: auto;
     bottom: auto;
     margin: 24px 0 calc(-22 * var(--u)) calc(-1 * var(--pad) - 20 * var(--u));
+  }
+}
+
+/* Desktop / tablet headline lines; phones swap in their own four. */
+.phone,
+.mCue {
+  display: none;
+}
+
+/*
+ * Phones (Figma mobile services): title-case headline over four lines,
+ * "Brand" and "Remembered." blue; the note with its arrow curling down to
+ * the temple, which runs full width at the foot with a fade and the
+ * "Scroll to explore" hint (as on the mobile Home hero).
+ */
+@media (max-width: 767px) {
+  .hero {
+    padding: calc(var(--header-h) + 20px) 24px 0;
+  }
+
+  .desk {
+    display: none;
+  }
+
+  .phone {
+    display: block;
+  }
+
+  .title {
+    margin-top: 0;
+    font-size: 36px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-transform: none;
+  }
+
+  .note {
+    max-width: 270px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* Arrow: from under the note, curling down-left onto the temple. */
+  .arrow {
+    display: block;
+    position: relative;
+    order: 3;
+    left: 96px;
+    top: auto;
+    width: 44px;
+    height: 64px;
+    margin-top: 6px;
+    transform: rotate(28deg);
+  }
+
+  .mark {
+    left: 30%;
+    top: 160px;
+    width: 110vw;
+    opacity: 0.8;
+  }
+
+  /* Larger temple, the gopuram towering on the left. */
+  .temple {
+    --u: calc(100vw / 1180);
+    margin-top: -28px;
+    margin-left: calc(-24px - 60 * var(--u));
+  }
+
+  .temple::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 40%;
+    z-index: 4;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.45));
+    pointer-events: none;
+  }
+
+  .mCue {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 5;
+    translate: -50% 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .mCue span {
+    display: inline-block;
+    animation: cue-bob 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes cue-bob {
+  50% {
+    transform: translateY(3px);
   }
 }

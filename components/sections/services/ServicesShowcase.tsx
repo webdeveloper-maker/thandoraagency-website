@@ -22,11 +22,15 @@ import styles from "@/styles/sections/services/ServicesShowcase.module.css";
  *   3. the photo blurs, the title drops to a small caption bottom-left and
  *      the card's services appear as pills, all together;
  *   4. the scene blurs away and the next card arrives.
- * Mobile / reduced motion: each card stacks with its services listed below.
+ * Phones: the same pinned sequence at phone size: a tall photo card with the
+ * title drawn on it, the floats (scaled down) around its corners, then the
+ * blur, caption and pills.
+ * Tablet / reduced motion: each card stacks with its services listed below.
  */
 
-/** Placement in the 1440 x 820 stage frame (Figma px). */
-type Spot = { x: number; y: number; w: number; back?: boolean };
+/** Placement in the 1440 x 820 stage frame (Figma px); `m` is the phone
+ *  spot in the 390-wide phone frame. */
+type Spot = { x: number; y: number; w: number; back?: boolean; m: { x: number; y: number } };
 type Float = Spot & ({ src: string; iw: number; ih: number } | { node: ReactNode });
 
 type Scene = {
@@ -53,9 +57,9 @@ const scenes: Scene[] = [
     accent: "#4a6bff",
     services: ["Search Engine Optimization", "Social Media Optimization", "Search Engine Marketing", "Social Media Marketing"],
     floats: [
-      { node: <UploadCard />, x: 100, y: 210, w: 310 },
-      { node: <SalesCard />, x: 1135, y: 88, w: 207, back: true },
-      { node: <ProfileCard />, x: 1022, y: 424, w: 308 },
+      { node: <UploadCard />, x: 100, y: 210, w: 310, m: { x: 14, y: 372 } },
+      { node: <SalesCard />, x: 1135, y: 88, w: 207, back: true, m: { x: 30, y: 62 } },
+      { node: <ProfileCard />, x: 1022, y: 424, w: 308, m: { x: 236, y: 142 } },
     ],
   },
   {
@@ -66,9 +70,9 @@ const scenes: Scene[] = [
     accent: "#e5484d",
     services: ["Logo Design", "Brand Identity Design", "Graphic Design", "Marketing Creatives"],
     floats: [
-      { src: ui("publish-dialog"), iw: 370, ih: 328, x: 98, y: 134, w: 270 },
-      { src: ui("typography-panel"), iw: 156, ih: 214, x: 1183, y: 106, w: 156, back: true },
-      { src: ui("color-picker"), iw: 236, ih: 344, x: 1104, y: 352, w: 236 },
+      { src: ui("publish-dialog"), iw: 370, ih: 328, x: 98, y: 134, w: 270, m: { x: 14, y: 352 } },
+      { src: ui("typography-panel"), iw: 156, ih: 214, x: 1183, y: 106, w: 156, back: true, m: { x: 36, y: 56 } },
+      { src: ui("color-picker"), iw: 236, ih: 344, x: 1104, y: 352, w: 236, m: { x: 268, y: 150 } },
     ],
   },
   {
@@ -79,10 +83,10 @@ const scenes: Scene[] = [
     accent: "#f0b44c",
     services: ["Website Content Writing", "Blog Writing", "SEO Content Writing", "Social Media Content", "Marketing Copywriting"],
     floats: [
-      { node: <StatsStrip />, x: 34, y: 206, w: 258 },
-      { node: <HomeCard />, x: 75, y: 300, w: 100 },
-      { src: ui("views-chart"), iw: 222, ih: 128, x: 1114, y: 337, w: 228 },
-      { src: ui("top-events"), iw: 324, ih: 162, x: 1055, y: 495, w: 330 },
+      { node: <StatsStrip />, x: 34, y: 206, w: 258, m: { x: 14, y: 76 } },
+      { node: <HomeCard />, x: 75, y: 300, w: 100, m: { x: 40, y: 124 } },
+      { src: ui("views-chart"), iw: 222, ih: 128, x: 1114, y: 337, w: 228, m: { x: 262, y: 170 } },
+      { src: ui("top-events"), iw: 324, ih: 162, x: 1055, y: 495, w: 330, m: { x: 150, y: 392 } },
     ],
   },
 ];
@@ -103,7 +107,11 @@ const T = {
 
 export function ServicesShowcase() {
   const reduce = useReducedMotion();
-  const live = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)") && !reduce;
+  // Pinned on desktop and on phones; tablets get the stacked list.
+  const live =
+    useMedia(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 767px) and (prefers-reduced-motion: no-preference)",
+    ) && !reduce;
   const pinRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: p } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
 
@@ -206,6 +214,13 @@ function SceneView({ scene, index, count, p }: { scene: Scene; index: number; co
             <img src={photo(scene.id)} alt="" width={1084} height={458} loading="lazy" />
             {/* The big title is painted in the photo; this one is for screen readers. */}
             <h3 className="sr-only">{scene.title}</h3>
+            {/* Phones crop the photo to its right side, past the painted
+                title, so the title is drawn here instead. */}
+            <p className={styles.mTitle} aria-hidden>
+              {scene.caption[0]}
+              <br />
+              {scene.caption[1]}
+            </p>
           </motion.div>
           <motion.div className={styles.shade} style={{ opacity: soft }} aria-hidden />
           <motion.p className={styles.caption} style={{ opacity: cap, y: capY }} aria-hidden>
@@ -255,7 +270,8 @@ function FloatView({ float: f, index, count, order, p }: { float: Float; index: 
   const vis = useVisibility(p, index, count, a, a + 0.1);
   const blur = useTransform(vis, (x) => `blur(${(1 - x) * 14}px)`);
   const y = useTransform(vis, (x) => (1 - x) * 40);
-  const pos = { left: u(f.x), top: u(f.y), width: u(f.w) } as CSSProperties;
+  // Desktop and phone spots as variables; the stylesheet picks one.
+  const pos = { "--x": f.x, "--y": f.y, "--w": f.w, "--mx": f.m.x, "--my": f.m.y } as CSSProperties;
 
   return (
     <motion.div className={`${styles.float} ${f.back ? styles.back : ""}`} style={{ ...pos, opacity: vis, filter: blur, y }} aria-hidden>

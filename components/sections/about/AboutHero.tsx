@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { socials } from "@/content/site";
 import { GridDecor } from "@/components/ui/Decor";
 import { ease } from "@/lib/motion";
 import { u } from "@/lib/u";
@@ -9,7 +8,7 @@ import styles from "@/styles/sections/about/AboutHero.module.css";
 import { asset } from "@/lib/asset";
 
 /** Seconds until the page-transition curtain has cleared the screen. */
-const CURTAIN = 0.7;
+const CURTAIN = 0.95;
 
 /**
  * About hero (Figma "Desktop - 42", Variant2 → Default). On load the two
@@ -70,26 +69,6 @@ export function AboutHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={t(0.5)}
       />
-
-      <motion.ul
-        className={styles.socials}
-        initial={reduce ? false : { opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={t(0.6)}
-      >
-        {socials.map((s) => (
-          <li key={s.id}>
-            <a href={s.href} target="_blank" rel="noopener noreferrer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.icon} alt="" width={s.iconSize.w} height={s.iconSize.h} />
-              <span className={styles.handle}>
-                <span className={styles.handleLabel}>{s.label}</span>
-                <span className={styles.handleValue}>{s.handle}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </motion.ul>
 
       {/* Hand-drawn arrow (Figma): curves up from the statement to the
           tagline, drawing itself in once the hero has settled. */}

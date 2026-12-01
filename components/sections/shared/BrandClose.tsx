@@ -6,8 +6,8 @@ import { asset } from "@/lib/asset";
 
 /**
  * Brand close: logo + "You build the business. We'll take care of the brand."
- * flanked by two mandala shapes. `variant="about"` crops the logo to the mark,
- * as on the About frame.
+ * flanked by two mandala shapes. Home and About show the same full logo;
+ * only Home hides the section on phones (Figma mobile home).
  */
 export function BrandClose({ variant = "home" }: { variant?: "home" | "about" }) {
   return (

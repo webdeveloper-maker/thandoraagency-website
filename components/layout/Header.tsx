@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { nav } from "@/content/site";
 import { PillButton } from "@/components/ui/PillButton";
 import { ease } from "@/lib/motion";
@@ -64,6 +64,32 @@ const isDarkAt = (x: number, y: number, header: HTMLElement) => {
   return false;
 };
 
+/**
+ * A label split into letters that, on hover, roll up out of view while a copy
+ * rolls in from below, one letter after another (see .ch in
+ * Header.module.css). A hidden bold copy reserves the bold width, so the
+ * current page turning bold doesn't nudge its neighbours. The link carries
+ * the label as aria-label, so screen readers read it whole.
+ */
+function Chars({ text }: { text: string }) {
+  return (
+    <span className={styles.chars} aria-hidden>
+      <span className={styles.sizer}>{text}</span>
+      <span className={styles.letters}>
+        {Array.from(text).map((c, i) => {
+          const ch = c === " " ? "\u00a0" : c;
+          return (
+            <span key={i} className={styles.ch} style={{ "--i": i } as CSSProperties}>
+              <span>{ch}</span>
+              <span>{ch}</span>
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+
 const isActive = (pathname: string, href: string) => {
   if (href.includes("#")) return false;
   return href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
@@ -71,9 +97,10 @@ const isActive = (pathname: string, href: string) => {
 
 /**
  * Shared header (Figma "Header" 457:4089).
- * Desktop at rest: centred logo + LET'S TALK pill. On hover (or keyboard
+ * Desktop at rest: centred logo + Let's talk pill. On hover (or keyboard
  * focus) the logo slides to the left and the inline nav fades in beside the
- * pill. Touch / narrow screens have no hover, so they keep a burger that opens
+ * pill; hovering a link rolls its letters, and the current page is bold.
+ * Touch / narrow screens have no hover, so they keep a burger that opens
  * a full-screen navy menu. Transparent over the hero; after 80px it becomes a
  * compact glass bar that hides on scroll down and returns on scroll up.
  * Logo, nav and burger switch between black and white to suit whatever is
@@ -82,6 +109,7 @@ const isActive = (pathname: string, href: string) => {
  */
 export function Header() {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -172,8 +200,12 @@ export function Header() {
               <ul>
                 {nav.map((item, i) => (
                   <li key={item.href} style={{ transitionDelay: `${i * 40}ms` }}>
-                    <Link href={item.href} aria-current={item.href === activeHref ? "page" : undefined}>
-                      {item.label}
+                    <Link
+                      href={item.href}
+                      aria-label={item.label}
+                      aria-current={item.href === activeHref ? "page" : undefined}
+                    >
+                      <Chars text={item.label} />
                     </Link>
                   </li>
                 ))}
@@ -191,34 +223,46 @@ export function Header() {
           <motion.div
             id="site-menu"
             className={styles.menu}
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: ease.inOut }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: ease.inOut }}
           >
             <nav aria-label="Mobile">
               <ul>
                 {nav.map((item, i) => (
-                  <motion.li
-                    key={item.href}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 + i * 0.06, duration: 0.5, ease: ease.out }}
-                  >
+                  <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={item.href === activeHref ? "page" : undefined}
                       onClick={() => setOpen(false)}
                     >
-                      {item.label}
+                      {/* The text fills in left to right behind a soft blue
+                          edge: a 300%-wide gradient (ink → blue → clear)
+                          slides across the clipped text. */}
+                      <motion.span
+                        className={styles.wipe}
+                        initial={reduce ? false : { backgroundPosition: "100% 0%" }}
+                        animate={{ backgroundPosition: "0% 0%" }}
+                        transition={{ delay: 0.15 + i * 0.07, duration: 0.9, ease: ease.out }}
+                      >
+                        {item.label}
+                      </motion.span>
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
-            <PillButton href="/contact/" variant="white" className={styles.menuCta} onClick={() => setOpen(false)}>
-              Let’s Talk
-            </PillButton>
+            <motion.div
+              className={styles.menuCtaWrap}
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.15 + nav.length * 0.07, duration: 0.6, ease: ease.out }}
+            >
+              <PillButton href="/contact/" variant="white" className={styles.menuCta} onClick={() => setOpen(false)}>
+                Let’s Talk
+              </PillButton>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

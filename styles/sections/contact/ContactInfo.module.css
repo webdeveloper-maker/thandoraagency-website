@@ -1,4 +1,4 @@
-/* Blue section: 1440 x 811 at page top 828 */
+/* Blue section: 1440 x 811 at page top 715 */
 .section {
   position: relative;
   height: calc(811 * var(--u));
@@ -17,13 +17,14 @@
   height: auto;
 }
 
-/* Heading at left 92 / top 251 (730 wide), details 36px below, map at top 533 */
+/* Heading at left 92 / top 195 (730 wide), just under the form card that
+   overlaps the top of the section; details 36px below */
 .content {
   position: relative;
   z-index: 1;
   width: calc(730 * var(--u));
   min-width: calc(520 * var(--s));
-  padding: calc(251 * var(--u)) 0 0 calc(92 * var(--u));
+  padding: calc(195 * var(--u)) 0 0 calc(92 * var(--u));
 }
 
 /* Inter SemiBold 88 / 80, -7.28px */
@@ -41,8 +42,10 @@
   margin: calc(36 * var(--s)) 0 0;
 }
 
+/* Each column is as wide as its text (at least 204), so a long email
+   address never runs into the next column. */
 .item {
-  width: calc(204 * var(--s));
+  min-width: calc(204 * var(--s));
   display: flex;
   flex-direction: column;
   gap: calc(7 * var(--s));
@@ -50,28 +53,34 @@
 }
 
 .wide {
-  width: calc(242 * var(--s));
+  min-width: calc(242 * var(--s));
 }
 
-/* Label: Inter Medium 14, 1.7px, white */
+/* Label: Inter Medium 14, 1.7px, white, a little softer than the value */
 .item dt {
   font-size: calc(14 * var(--s));
   letter-spacing: 1.7px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* Value: Inter Medium 24, navy */
+/* Value: Inter Medium 20, white (navy was hard to read on the blue) */
 .item dd {
   margin: 0;
-  font-size: max(clamp(18px, calc(15.333px + 0.5926vw), 24px), calc(24 * var(--u)));
-  color: var(--navy-900);
+  font-size: max(clamp(16px, calc(14px + 0.4167vw), 20px), calc(20 * var(--u)));
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--white);
   white-space: nowrap;
 }
 
+/* The email is a copy button: same font, size and colour as the others. */
 .item button {
   padding: 0;
   border: 0;
   background: none;
-  font-weight: 500;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
   cursor: copy;
 }
 
@@ -153,7 +162,7 @@
 
   .item,
   .wide {
-    width: auto;
+    min-width: 0;
   }
 
   .map {

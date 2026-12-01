@@ -430,6 +430,21 @@
     z-index: 2;
   }
 
+  /* Fade at the foot of the hero (Figma mobile): clear at the top, darkening
+     to grey at the bottom edge, over the king and the bust, so the white
+     "Scroll to explore" reads on it. */
+  .mStage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(150 * var(--m));
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.45) 100%);
+    pointer-events: none;
+  }
+
   .mCue {
     position: absolute;
     left: 50%;

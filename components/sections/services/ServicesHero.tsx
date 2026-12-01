@@ -3,7 +3,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { GridDecor } from "@/components/ui/Decor";
-import { ScrollCue } from "@/components/ui/ScrollCue";
 import { asset } from "@/lib/asset";
 import { ease } from "@/lib/motion";
 import { u } from "@/lib/u";
@@ -11,7 +10,7 @@ import { useMedia } from "@/lib/useMedia";
 import styles from "@/styles/sections/services/ServicesHero.module.css";
 
 /** The page curtain (app/template) has lifted by about this point. */
-const BASE = 0.55;
+const BASE = 0.8;
 
 const LINES: ReactNode[] = [
   "Every service that",
@@ -19,6 +18,16 @@ const LINES: ReactNode[] = [
     your <span className="t-blue">brand</span> needs
   </>,
   "to be remembered.",
+];
+
+/** Phones (Figma mobile services): title case over four lines. */
+const LINES_PHONE: ReactNode[] = [
+  "Every Service",
+  <>
+    That your <span className="t-blue">Brand</span>
+  </>,
+  "Needs to be",
+  <span className="t-blue">Remembered.</span>,
 ];
 
 /**
@@ -66,8 +75,11 @@ export function ServicesHero() {
 
         <motion.div className={styles.copy} style={y(text)}>
           <h1 id="services-hero-title" className={styles.title}>
-            {LINES.map((line, i) => (
-              <span key={i} className={styles.line}>
+            {[
+              ...LINES.map((line, i) => ({ line, i, cls: styles.desk })),
+              ...LINES_PHONE.map((line, i) => ({ line, i, cls: styles.phone })),
+            ].map(({ line, i, cls }) => (
+              <span key={`${cls}-${i}`} className={`${styles.line} ${cls}`}>
                 <motion.span
                   className={styles.lineInner}
                   initial={reduce ? false : { y: "105%" }}
@@ -91,15 +103,6 @@ export function ServicesHero() {
           generations, and remain unforgettable, like this
         </motion.p>
 
-        <motion.div
-          className={styles.scrollCue}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={t(1.6, 0.6)}
-        >
-          <ScrollCue />
-        </motion.div>
-
         {/* Hand-drawn arrow from the note down to the temple; it draws itself in. */}
         <svg className={styles.arrow} viewBox="0 0 60 92" fill="none" aria-hidden>
           <motion.path
@@ -121,6 +124,12 @@ export function ServicesHero() {
           />
         </svg>
       </div>
+
+      {/* Phones (Figma mobile services): a fade at the foot of the temple
+          with the scroll hint, as on the mobile Home hero. */}
+      <p className={styles.mCue} aria-hidden>
+        Scroll to explore <span>↓</span>
+      </p>
 
       {/* The temple stands on the hero's bottom edge, flush with the left edge
           of the screen (not the centred frame). It is built from the ground

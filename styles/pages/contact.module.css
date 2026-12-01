@@ -1,10 +1,12 @@
 /*
- * Contact (Figma "Desktop - 51"): white area 0–828, blue info section from
- * 828. The form card (left 235 / top 160) overlaps into the blue section.
+ * Contact (Figma "Desktop - 51"): white area 0–715, blue info section from
+ * 715 (the social handles that filled the left column are gone, so the blue
+ * starts higher). The form card (left 235 / top 160, ending at 880) runs
+ * well into the blue section.
  */
 .top {
   position: relative;
-  height: calc(828 * var(--u));
+  height: calc(715 * var(--u));
   min-height: calc(640 * var(--s));
   z-index: 2;
 }
@@ -16,6 +18,8 @@
   top: calc(87 * var(--u));
   width: calc(857.691 * var(--u));
   height: calc(813.383 * var(--u));
+  /* cut off where the blue section starts (715), not drawn over it */
+  clip-path: inset(0 0 calc(185.383 * var(--u)) 0);
   pointer-events: none;
 }
 
@@ -46,6 +50,7 @@
     width: 120%;
     height: auto;
     opacity: 0.6;
+    clip-path: none;
   }
 
   .intro,

@@ -92,3 +92,69 @@
   }
 
 }
+
+.phone {
+  display: none;
+}
+
+/*
+ * Phones (Figma mobile services): no eyebrow; a title-case headline with
+ * "Real Projects." blue; the two project cards stacked; a white "All Blogs"
+ * pill with blue text and an arrow.
+ */
+@media (max-width: 767px) {
+  .section {
+    padding: 36px 0 56px;
+  }
+
+  .head {
+    padding: 0 24px;
+  }
+
+  .eyebrow,
+  .desk {
+    display: none;
+  }
+
+  .phone {
+    display: inline;
+  }
+
+  .title {
+    margin-top: 0;
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .cards {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 0 24px;
+    overflow: visible;
+  }
+
+  .card {
+    border-radius: 12px;
+  }
+
+  .actions {
+    margin-top: 28px;
+  }
+
+  .allBlogs {
+    height: 44px;
+    padding: 0 26px;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blue-600);
+  }
+
+  .allBlogs::after {
+    content: "→";
+    margin-left: 8px;
+  }
+}

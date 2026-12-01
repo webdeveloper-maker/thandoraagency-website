@@ -107,6 +107,11 @@
   pointer-events: none;
 }
 
+/* Title drawn on the card (phones only; desktop's is painted in the photo). */
+.mTitle {
+  display: none;
+}
+
 /* Small caption (Figma: Inter Bold, caps, ~15/1 on a 428 card). */
 .caption {
   position: absolute;
@@ -223,6 +228,9 @@
    marked back tuck behind the card's edge; the rest overlap it. */
 .float {
   position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
   z-index: 3;
   pointer-events: none;
   will-change: filter, opacity, transform;
@@ -554,4 +562,100 @@
   gap: 10px;
   padding: 0 4px 0 16px;
   font-size: 12px;
+}
+
+/*
+ * Phones: the desktop sequence at phone size (Figma mobile services). The
+ * stage is a 390 x 500 frame in --m (1/390 of the width), centred on the
+ * screen; the card is a tall 238 x 310 crop of the photo with its title
+ * drawn on it; the floats keep their desktop design at 45% scale around the
+ * card's corners; the pills stack on the blurred card.
+ */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .pin {
+    margin-top: 8px;
+  }
+
+  .stage {
+    --m: calc(100vw / 390);
+    height: 100svh;
+  }
+
+  .scene {
+    width: calc(390 * var(--m));
+    height: calc(500 * var(--m));
+  }
+
+  .cardSlot {
+    left: calc(76 * var(--m));
+    top: calc(96 * var(--m));
+    width: calc(238 * var(--m));
+  }
+
+  .card {
+    aspect-ratio: 238 / 310;
+    border-radius: 12px;
+  }
+
+  /* Crop to the right of the painted title. */
+  .card > img,
+  .sharp img {
+    object-fit: cover;
+    object-position: 82% 50%;
+  }
+
+  .sharp::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(5, 8, 20, 0.55));
+  }
+
+  .mTitle {
+    display: block;
+    position: absolute;
+    left: 7%;
+    right: 6%;
+    bottom: 7%;
+    z-index: 1;
+    font-size: calc(30 * var(--m));
+    line-height: 0.95;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .shade {
+    background: linear-gradient(180deg, rgba(8, 12, 30, 0.35), rgba(8, 12, 30, 0.55));
+  }
+
+  .caption {
+    left: 7%;
+    bottom: 6%;
+    font-size: calc(15 * var(--m));
+  }
+
+  .pills {
+    left: 7%;
+    right: 7%;
+    top: 9%;
+    translate: none;
+    gap: calc(7 * var(--m));
+  }
+
+  .pill {
+    height: calc(28 * var(--m));
+    gap: calc(6 * var(--m));
+    padding: 0 calc(3 * var(--m)) 0 calc(10 * var(--m));
+    font-size: calc(8.5 * var(--m));
+  }
+
+  /* Floats: phone spot, desktop design at 45% (their sizes run on --u/--s). */
+  .float {
+    --u: calc(var(--m) * 0.45);
+    --s: var(--u);
+    left: calc(var(--mx) * var(--m));
+    top: calc(var(--my) * var(--m));
+  }
 }

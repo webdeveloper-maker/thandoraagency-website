@@ -164,7 +164,8 @@
  * timeline in HowWeDoIt.tsx). Positions are Figma px in that frame.
  */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .section {
+  /* The intro is its own block above; only the temple scene is pinned. */
+  .scene {
     height: 420vh;
   }
 
@@ -194,7 +195,7 @@
     --s: max(1px, var(--u));
     grid-template-columns: calc(617 * var(--u)) minmax(0, calc(568 * var(--s)));
     row-gap: 0;
-    padding: calc(72 * var(--u)) 0 0 var(--inset);
+    padding: calc(72 * var(--u)) 0 calc(24 * var(--u)) var(--inset);
   }
 
   /* Row: columns 583 wide, 60 apart, from left 35; temples stand on y = 638,
@@ -206,11 +207,13 @@
     pointer-events: none;
   }
 
-  /* At rest the row sits 232 lower (JS) with its columns stacked, so the
+  /* At rest the row sits 100 lower (JS, DROP) with its columns stacked, so the
      last stage stands where Figma's finished temple does. */
+  /* Left edge on the page gutter, the same inset as the "Who are We." cards,
+     so the temple doesn't hug the screen edge. */
   .row {
     position: absolute;
-    left: calc(var(--frame-x) + 35 * var(--u));
+    left: var(--pad);
     top: calc(46 * var(--u));
     grid-auto-columns: calc(583 * var(--u));
     column-gap: calc(60 * var(--u));
@@ -245,7 +248,8 @@
   .rowEnd {
     display: block;
     position: absolute;
-    left: calc(var(--frame-x) + 1405 * var(--u));
+    /* mirrors the row's left gutter */
+    left: calc(100% - var(--pad));
     top: 0;
     width: 0;
     height: 0;
@@ -283,25 +287,26 @@
     pointer-events: none;
   }
 
-  /* Note (Figma frame: 498 down, beside the temple's middle). Its left edge
-     follows the intro copy above, which is at page scale, so the two always
-     line up; it never rises into the copy on short screens. */
+  /* Note: beside the resting temple's middle (temple top 146, as Figma's
+     498 was to its 278). Its left edge follows the intro copy above, which
+     is at page scale, so the two line up. */
   .note {
     position: absolute;
     left: calc(var(--inset) + 617 * var(--page-u));
-    top: max(calc(498 * var(--u)), calc(330 * var(--page-u)));
+    top: calc(366 * var(--u));
     /* text at the copy's scale */
     width: calc(400 * var(--page-u));
     margin: 0;
     font-size: calc(20 * var(--page-u));
   }
 
-  /* Curly arrow: 196 x 116 at left 631 / top 602 (mirrored) */
+  /* Curly arrow: 196 x 116, 596 right of the temple's left edge, 324 below
+     its top (mirrored) */
   .arrow {
     display: block;
     position: absolute;
-    left: calc(var(--frame-x) + 631 * var(--u));
-    top: calc(602 * var(--u));
+    left: calc(var(--pad) + 596 * var(--u));
+    top: calc(470 * var(--u));
     width: calc(196 * var(--u));
     height: calc(116 * var(--u));
     scale: -1 1;
@@ -330,20 +335,25 @@
   .section {
     --m: calc(100vw / 390);
     --page-u: var(--u);
+  }
+
+  /* The intro scrolls by above; the scene keeps its Figma spots on screen,
+     only 230 shorter at the top where the intro used to be. */
+  .scene {
     height: 400svh;
   }
 
   .stage {
     --u: calc(100vw * 316 / 583 / 390);
     position: sticky;
-    top: calc(100svh - 863 * var(--m));
-    height: calc(760 * var(--m));
+    top: calc(100svh - 633 * var(--m));
+    height: calc(530 * var(--m));
     padding: 0;
   }
 
   .intro {
     --u: var(--page-u);
-    padding: calc(24 * var(--m)) 25px 0;
+    padding: calc(24 * var(--m)) 25px calc(16 * var(--m));
     row-gap: 16px;
   }
 
@@ -363,7 +373,7 @@
   .row {
     position: absolute;
     left: calc(37 * var(--m));
-    top: calc(264 * var(--m));
+    top: calc(34 * var(--m));
     grid-auto-columns: calc(583 * var(--u));
     column-gap: calc(60 * var(--u));
     padding: 0;
@@ -430,7 +440,7 @@
   .note {
     position: absolute;
     left: calc(22 * var(--m));
-    top: calc(674 * var(--m));
+    top: calc(444 * var(--m));
     width: calc(200 * var(--m));
     margin: 0;
     font-size: 13px;
@@ -441,12 +451,12 @@
     display: none;
   }
 
-  /* Curve from the temple's right foot down to the note: 62 x 96 at 300 / 600 */
+  /* Curve from the temple's right foot down to the note: 62 x 96 at 300 / 370 */
   .phoneArrow {
     display: block;
     position: absolute;
     left: calc(300 * var(--m));
-    top: calc(600 * var(--m));
+    top: calc(370 * var(--m));
     width: calc(62 * var(--m));
     height: calc(96 * var(--m));
     color: #111;

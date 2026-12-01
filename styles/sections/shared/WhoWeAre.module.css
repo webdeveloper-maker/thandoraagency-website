@@ -88,17 +88,16 @@
   }
 }
 
-/* Phones (Figma mobile home): 44px title, 14.5 / 20 copy, no button; the
-   cards run 29px into the blue statement below. */
+/* Phones (Figma mobile home): 44px title, 14.5 / 20 copy, no button. The
+   cards end above the blue statement with room to breathe (Figma ran them
+   29px into it, which read as a layout bug). */
 @media (max-width: 767px) {
   .section {
     padding: 8px 0 72px;
   }
 
   .home {
-    z-index: 2;
-    margin-bottom: -29px;
-    padding-bottom: 0;
+    padding-bottom: 40px;
   }
 
   .intro {

@@ -145,65 +145,94 @@
   justify-content: flex-end;
 }
 
-/* Let's Talk: same weight and tracking as the menu */
+/* Let's talk: sentence case like the nav (the small pill is uppercase) */
 .cta {
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-/* Inline desktop nav: HOME · SERVICES · WORK · ABOUT · CONTACT, uppercase
-   and letter-spaced, revealed on header hover (see desktop media block). */
+/* Desktop nav (reference): Home · Services · Work · About · Contact in
+   plain title case, regular weight, wide apart. No underline: hover rolls
+   the letters; the current page is bold. */
 .nav ul {
   display: flex;
   align-items: center;
-  gap: max(clamp(24px, 2.5vw, 36px), calc(36 * var(--u)));
+  gap: max(clamp(28px, 3.333vw, 48px), calc(48 * var(--u)));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav a {
-  position: relative;
   display: inline-block;
   padding: calc(8 * var(--s)) 0;
-  /* Inter Medium 15, 0.12em tracking: uppercase but light enough to sit
-     with the rest of the Inter type (Bold + 0.2em read heavy and spread). */
-  font-size: calc(15 * var(--s));
+  font-size: calc(16 * var(--s));
   line-height: 1;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 400;
   white-space: nowrap;
   color: var(--fg);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.nav a::after {
-  content: "";
+.nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* Letter roll on hover (reference): each letter slides up out of a clip
+   while its copy slides in from below, 15ms after the letter before. */
+.chars {
+  display: inline-grid;
+}
+
+.sizer,
+.letters {
+  grid-area: 1 / 1;
+}
+
+/* Invisible bold copy: the link is always as wide as its bold self. */
+.sizer {
+  visibility: hidden;
+  font-weight: 700;
+}
+
+.letters {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.ch {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  /* room for descenders (p, y) inside the clip */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.ch > span {
+  display: block;
+  transition: transform 500ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i) * 15ms);
+}
+
+.ch > span:last-child {
   position: absolute;
   left: 0;
-  right: 0.12em;
-  bottom: 2px;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--dur-base) var(--ease-out);
+  top: 0;
+  transform: translateY(110%);
 }
 
-/* Selected page: bright brand blue, no underline */
-.nav a[aria-current="page"] {
-  color: var(--fg-active);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .nav a:hover .ch > span:first-child,
+  .nav a:focus-visible .ch > span:first-child {
+    transform: translateY(-110%);
+  }
 
-.nav a[aria-current="page"]::after {
-  display: none;
-}
-
-.nav a:hover::after,
-.nav a:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  .nav a:hover .ch > span:last-child,
+  .nav a:focus-visible .ch > span:last-child {
+    transform: none;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -345,6 +374,7 @@
 }
 
 .menu a {
+  --ink: var(--white);
   display: inline-block;
   padding: calc(8 * var(--s)) 0;
   font-size: max(clamp(28px, calc(12px + 4.4vw), 72px), calc(72 * var(--u)));
@@ -356,11 +386,31 @@
 
 .menu a:hover,
 .menu a[aria-current="page"] {
-  color: var(--blue-400);
+  --ink: var(--blue-400);
+}
+
+/* Gradient-filled text (see Header.tsx): at 100% only the clear end shows,
+   at 0% only the ink. The padding keeps descenders inside the clip. */
+.wipe {
+  display: inline-block;
+  margin-bottom: -0.25em;
+  padding-bottom: 0.25em;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, var(--ink) 0%, var(--ink) 40%, var(--blue-400) 50%, transparent 60%, transparent 100%);
+  background-size: 300% 100%;
+  background-position: 0% 0%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.menuCtaWrap {
+  display: flex;
+  justify-content: center;
 }
 
 .menuCta {
-  align-self: center;
   width: min(100%, calc(360 * var(--s)));
 }
 

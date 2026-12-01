@@ -31,23 +31,6 @@
   height: auto;
 }
 
-/* About: logo 302 x 283 showing the mark only, 51px gap */
-.about .logo {
-  width: calc(302 * var(--u));
-  height: calc(283 * var(--u));
-  min-width: calc(180 * var(--s));
-  min-height: calc(169 * var(--s));
-  overflow: hidden;
-  place-items: start center;
-  margin-bottom: calc(19 * var(--s));
-}
-
-.about .logo img {
-  width: 132%;
-  max-width: none;
-  margin-top: 4%;
-}
-
 /* Inter Bold 64 / 70.4, -1.92px, navy */
 .title {
   padding-top: calc(32 * var(--s));
