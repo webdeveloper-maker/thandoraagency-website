@@ -104,7 +104,11 @@ export function ServicesCarousel() {
     const sec = sectionRef.current;
     if (!sec) return 0;
     const vh = window.innerHeight;
-    return Math.min(1, Math.max(0, (vh * 0.8 - sec.getBoundingClientRect().top) / (vh * 0.5)));
+    // Phones: finish while the section is still entering at the foot of the
+    // screen, so it never shows as a washed-out grey band under the blue
+    // statement.
+    const [from, span] = window.innerWidth < 768 ? [1, 0.2] : [0.8, 0.5];
+    return Math.min(1, Math.max(0, (vh * from - sec.getBoundingClientRect().top) / (vh * span)));
   });
   // Read live from the layout on each scroll frame: sections above can change
   // height after mount (other pinned sections measure themselves), so a

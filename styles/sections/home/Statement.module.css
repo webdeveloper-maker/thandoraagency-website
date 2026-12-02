@@ -80,37 +80,41 @@
 /* Phones (Figma mobile home): text on the left (20 / 25, 185 wide), the VR
    bust standing in the bottom-right corner beside it. The band starts 29px
    under the last "Who are we" card, which overlaps it. */
+/* Phones (Figma mobile home, 390 wide): every size runs on --m (1/390 of
+   the screen width), so the copy column and the statue keep their Figma
+   places on any phone and never run into each other. */
 @media (max-width: 767px) {
   .section {
+    --m: calc(100vw / 390);
     display: block;
-    padding: 63px 0 44px;
+    padding: calc(63 * var(--m)) 0 calc(44 * var(--m));
   }
 
   .copy {
-    padding: 0 25px;
+    padding: 0 calc(25 * var(--m));
   }
 
   .text {
-    width: 185px;
+    width: calc(185 * var(--m));
     max-width: none;
-    margin-bottom: 37px;
-    font-size: 20px;
-    line-height: 25px;
+    margin-bottom: calc(37 * var(--m));
+    font-size: calc(20 * var(--m));
+    line-height: calc(25 * var(--m));
     letter-spacing: -0.02em;
   }
 
   .copy a {
     min-height: 0;
-    height: 41px;
-    padding: 0 18px 0 22px;
-    font-size: 15px;
+    height: calc(41 * var(--m));
+    padding: 0 calc(18 * var(--m)) 0 calc(22 * var(--m));
+    font-size: calc(15 * var(--m));
   }
 
   .art {
     position: absolute;
-    right: -24px;
+    right: calc(-60 * var(--m));
     bottom: 0;
-    width: 236px;
+    width: calc(270 * var(--m));
     margin: 0;
   }
 }

@@ -33,10 +33,13 @@ export function ServicesInAction() {
           <Reveal as="li" key={c.id} delay={i * 0.08} className={styles.card}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={c.image} alt="" width={583} height={585} loading="lazy" />
-            <div className="sr-only">
+            {/* Desktop: the caption is drawn in the image, so this is for
+                screen readers only. Phones show it as a white panel under a
+                crop of the photo (Figma mobile services). */}
+            <div className={styles.panel}>
               <h3>{c.client}</h3>
-              <p>{c.flow.join(" → ")}</p>
-              <p>{c.label}</p>
+              <p className={styles.flow}>{c.flow.join(" → ")}</p>
+              <p className={styles.label}>{c.label}</p>
             </div>
           </Reveal>
         ))}
@@ -45,7 +48,7 @@ export function ServicesInAction() {
       <div className={styles.actions}>
         {/* TODO: point to the blog once it exists. */}
         <PillButton href="/contact/" variant="white" size="sm" className={styles.allBlogs}>
-          All blogs
+          All Blogs
         </PillButton>
       </div>
     </section>

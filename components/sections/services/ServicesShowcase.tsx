@@ -57,7 +57,7 @@ const scenes: Scene[] = [
     accent: "#4a6bff",
     services: ["Search Engine Optimization", "Social Media Optimization", "Search Engine Marketing", "Social Media Marketing"],
     floats: [
-      { node: <UploadCard />, x: 100, y: 210, w: 310, m: { x: 14, y: 372 } },
+      { node: <UploadCard />, x: 100, y: 210, w: 310, m: { x: 14, y: 398 } },
       { node: <SalesCard />, x: 1135, y: 88, w: 207, back: true, m: { x: 30, y: 62 } },
       { node: <ProfileCard />, x: 1022, y: 424, w: 308, m: { x: 236, y: 142 } },
     ],
@@ -70,7 +70,7 @@ const scenes: Scene[] = [
     accent: "#e5484d",
     services: ["Logo Design", "Brand Identity Design", "Graphic Design", "Marketing Creatives"],
     floats: [
-      { src: ui("publish-dialog"), iw: 370, ih: 328, x: 98, y: 134, w: 270, m: { x: 14, y: 352 } },
+      { src: ui("publish-dialog"), iw: 370, ih: 328, x: 98, y: 134, w: 270, m: { x: 14, y: 394 } },
       { src: ui("typography-panel"), iw: 156, ih: 214, x: 1183, y: 106, w: 156, back: true, m: { x: 36, y: 56 } },
       { src: ui("color-picker"), iw: 236, ih: 344, x: 1104, y: 352, w: 236, m: { x: 268, y: 150 } },
     ],
@@ -86,7 +86,7 @@ const scenes: Scene[] = [
       { node: <StatsStrip />, x: 34, y: 206, w: 258, m: { x: 14, y: 76 } },
       { node: <HomeCard />, x: 75, y: 300, w: 100, m: { x: 40, y: 124 } },
       { src: ui("views-chart"), iw: 222, ih: 128, x: 1114, y: 337, w: 228, m: { x: 262, y: 170 } },
-      { src: ui("top-events"), iw: 324, ih: 162, x: 1055, y: 495, w: 330, m: { x: 150, y: 392 } },
+      { src: ui("top-events"), iw: 324, ih: 162, x: 1055, y: 495, w: 330, m: { x: 150, y: 404 } },
     ],
   },
 ];

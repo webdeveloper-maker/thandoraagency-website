@@ -572,6 +572,17 @@
  * card's corners; the pills stack on the blurred card.
  */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  /* The stage's empty foot already spaces it from the next section. */
+  .section {
+    padding-bottom: 0;
+  }
+
+  .copy {
+    font-size: 13.5px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
   .pin {
     margin-top: 8px;
   }
