@@ -18,17 +18,23 @@
   pointer-events: none;
 }
 
-/* Title left 105 / top 43; copy left 761 / top 80, 561 wide */
+/* Title + copy: the same size and columns as "Who are We." on About
+   (WhoWeAre .about): title from the page inset on one line, copy column
+   656 in, 561 wide. */
 .intro {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: calc(656 * var(--u)) minmax(0, calc(561 * var(--s)));
-  padding: calc(43 * var(--u)) 0 0 calc(105 * var(--u));
+  padding: calc(43 * var(--u)) 0 0 var(--inset);
+}
+
+.intro h2 {
+  white-space: nowrap;
 }
 
 .copy {
-  padding-top: calc(37 * var(--u));
+  padding-top: calc(32 * var(--u));
   font-size: var(--fs-intro);
   line-height: 1.818;
   font-weight: 500;
@@ -63,10 +69,12 @@
 }
 
 /* Arrow: 170 x 146 at left 769 / top 506, rotated 180° */
+/* Loop arrow: ends just above the note (Figma had it 38 into the note's
+   first line, so its tail sat on "By the way"). */
 .arrow {
   position: absolute;
-  left: calc(769 * var(--u));
-  top: calc(506 * var(--u));
+  left: calc(752 * var(--u));
+  top: calc(474 * var(--u));
   width: calc(170 * var(--u));
   height: calc(146 * var(--u));
   rotate: 180deg;
@@ -220,6 +228,10 @@
     row-gap: 12px;
   }
 
+  .intro h2 {
+    white-space: normal;
+  }
+
   .copy {
     padding-top: 0;
   }
@@ -331,17 +343,15 @@
     min-height: 0;
   }
 
+  /* The stage's --u also shrinks with the screen height; the title and copy
+     stay at page scale so they match "Who are We." on every screen. */
+  .section {
+    --page-u: var(--u);
+  }
+
   .intro {
-    grid-template-columns: calc(656 * var(--u)) calc(561 * var(--u));
-    padding-left: calc(var(--frame-x) + 105 * var(--u));
-  }
-
-  .intro h2 {
-    font-size: calc(88 * var(--u));
-  }
-
-  .copy {
-    font-size: calc(22 * var(--u));
+    --u: var(--page-u);
+    --s: max(1px, var(--u));
   }
 
   .symbol {
@@ -354,7 +364,7 @@
   }
 
   .arrow {
-    left: calc(var(--frame-x) + 769 * var(--u));
+    left: calc(var(--frame-x) + 752 * var(--u));
   }
 
   /* Deck spot: left 134 / top 375, 495 square cards. */
@@ -385,5 +395,233 @@
 
   .rowEnd {
     left: calc(var(--frame-x) + 1306 * var(--u));
+  }
+}
+
+.swipe {
+  display: none;
+}
+
+/*
+ * Phones (mobile design): dark like "Who are We." above; the cards as a
+ * swipeable row with the next one peeking in; the note and its arrow
+ * under them.
+ */
+@media (max-width: 767px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 48px;
+    background: #000;
+  }
+
+  .intro {
+    padding: 8px 24px 0;
+  }
+
+  .intro h2 {
+    font-size: 40px;
+    color: var(--white);
+  }
+
+  .copy,
+  .copy :global(.t-navy) {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .copy {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .deckWrap {
+    display: none;
+  }
+
+  .swipe {
+    order: 2;
+    display: flex;
+    gap: 14px;
+    margin: 28px 0 0;
+    padding: 0 24px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+
+  .swipeCard {
+    position: relative;
+    flex: 0 0 78%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    scroll-snap-align: start;
+  }
+
+  .swipeCard .cardImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .swipeCard::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 76%;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(160, 160, 160, 0.12) 100%);
+  }
+
+  .swipeCard .cardText {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    opacity: 1;
+  }
+
+  .swipeCard .cardText h3 {
+    font-size: 20px;
+  }
+
+  .swipeCard .cardBody p {
+    font-size: 13px;
+  }
+
+  /* Note under the cards with its looping arrow on the left. */
+  .noteWrap {
+    order: 3;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin: 28px 24px 0;
+  }
+
+  .note {
+    order: 2;
+    margin: 0;
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  .arrow {
+    display: block;
+    position: relative;
+    left: auto;
+    top: auto;
+    order: 1;
+    flex: none;
+    width: 70px;
+    height: auto;
+    rotate: 200deg;
+    filter: invert(1);
+  }
+}
+
+/*
+ * Phones, pinned (mobile design): the desktop scroll scene at phone size.
+ * The dark stage holds the screen; the cards rest in the overlapping deck
+ * under the intro, then fan out into a row that walks left card by card
+ * (the next one peeking in); the note stays under the cards.
+ */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    height: 420svh;
+  }
+
+  .stage {
+    --m: calc(100vw / 390);
+    /* a 495 card is 310 wide on a 390 screen */
+    --u: calc(var(--m) * 0.626);
+    --s: var(--u);
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding: 0;
+  }
+
+  .intro {
+    padding: calc(var(--header-h) + 8px) 24px 0;
+  }
+
+  .row {
+    left: 24px;
+    top: min(calc(var(--header-h) + 250px), calc(100svh - 495 * var(--u) - 100px));
+    width: calc(495 * var(--u));
+    height: calc(495 * var(--u));
+  }
+
+  .rowCard {
+    width: calc(495 * var(--u));
+    height: calc(495 * var(--u));
+    min-width: 0;
+  }
+
+  .rowCard .cardText {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    gap: 6px;
+  }
+
+  .rowCard .cardText h3 {
+    font-size: 18px;
+  }
+
+  .rowCard .cardBody p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .rowCard .cardBody img {
+    display: none;
+  }
+
+  .noteWrap {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: calc(min(calc(var(--header-h) + 250px), calc(100svh - 495 * var(--u) - 100px)) + 495 * var(--u) + 16px);
+    margin: 0;
+  }
+
+  .progress {
+    display: none;
+  }
+
+  .rowEnd {
+    left: calc(100vw - 24px);
+  }
+}
+
+.mArrow {
+  display: none;
+}
+
+/* Phones: the curved arrow (mobile design) replaces the looping one; it
+   rises from beside the note to the cards above. */
+@media (max-width: 767px) {
+  .noteWrap .arrow {
+    display: none;
+  }
+
+  .mArrow {
+    display: block;
+    order: 1;
+    flex: none;
+    align-self: flex-start;
+    width: 34px;
+    height: 52px;
+    margin-top: -14px;
+    color: var(--white);
   }
 }

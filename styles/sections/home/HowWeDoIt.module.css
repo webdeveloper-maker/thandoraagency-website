@@ -6,7 +6,12 @@
   position: relative;
 }
 
+/* --col / --gap: a step's width and the space between steps; --k scales
+   Figma px drawn relative to a step (a 583-wide step has --k = --u). */
 .stage {
+  --col: calc(583 * var(--u));
+  --gap: calc(60 * var(--u));
+  --k: var(--u);
   position: relative;
   overflow: hidden;
   background: var(--white);
@@ -103,12 +108,18 @@
   line-height: 1.2;
 }
 
+/* The two steps on screen are solid; the next one peeking in is faded. */
 .ahead {
   opacity: 0.28;
 }
 
+/* Phone-only pieces: hidden here, shown by the phone block below (no
+   !important, or that block could never switch them on). */
 .stepNum,
-.phoneArrow,
+.phoneArrow {
+  display: none;
+}
+
 .hidden {
   display: none !important;
 }
@@ -180,7 +191,15 @@
     top: 0;
     height: 100vh;
     padding: 0;
-    /* the temple scene's unit, kept for children that switch to page scale */
+    /* Two full steps on screen with the next one peeking in at the right
+       edge: each step 40% of the width past the left gutter (capped by the
+       screen height: figure + titles below + the resting drop), 60 apart. */
+    --col: min(
+      calc((100vw - var(--pad)) * 0.4),
+      calc((100vh - 270 * var(--u)) * 583 / 592)
+    );
+    --gap: calc(60 * var(--u));
+    --k: calc(var(--col) / 583);
   }
 
   /* Heading and copy at page scale, the same size and columns as the other
@@ -215,8 +234,8 @@
     position: absolute;
     left: var(--pad);
     top: calc(46 * var(--u));
-    grid-auto-columns: calc(583 * var(--u));
-    column-gap: calc(60 * var(--u));
+    grid-auto-columns: var(--col);
+    column-gap: var(--gap);
     padding: 0;
     overflow: visible;
     scroll-snap-type: none;
@@ -224,7 +243,7 @@
   }
 
   .figure {
-    height: calc(592 * var(--u));
+    height: calc(592 * var(--k));
     aspect-ratio: auto;
   }
 
@@ -293,7 +312,7 @@
   .note {
     position: absolute;
     left: calc(var(--inset) + 617 * var(--page-u));
-    top: calc(366 * var(--u));
+    top: calc(146 * var(--u) + 220 * var(--k));
     /* text at the copy's scale */
     width: calc(400 * var(--page-u));
     margin: 0;
@@ -305,10 +324,10 @@
   .arrow {
     display: block;
     position: absolute;
-    left: calc(var(--pad) + 596 * var(--u));
-    top: calc(470 * var(--u));
-    width: calc(196 * var(--u));
-    height: calc(116 * var(--u));
+    left: calc(var(--pad) + 596 * var(--k));
+    top: calc(146 * var(--u) + 324 * var(--k));
+    width: calc(196 * var(--k));
+    height: calc(116 * var(--k));
     scale: -1 1;
   }
 }
@@ -451,12 +470,13 @@
     display: none;
   }
 
-  /* Curve from the temple's right foot down to the note: 62 x 96 at 300 / 370 */
+  /* Curve from the temple's right foot down towards the note: 62 x 96 at
+     250 / 372 (stage px). */
   .phoneArrow {
     display: block;
     position: absolute;
-    left: calc(300 * var(--m));
-    top: calc(370 * var(--m));
+    left: calc(250 * var(--m));
+    top: calc(372 * var(--m));
     width: calc(62 * var(--m));
     height: calc(96 * var(--m));
     color: #111;

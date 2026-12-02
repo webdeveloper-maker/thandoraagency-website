@@ -13,6 +13,12 @@
   padding: calc(60 * var(--u)) 0 calc(73 * var(--u));
 }
 
+/* About: the copy column lines up with "What we Believe." below (its title
+   is wider, so both use the 656 / 561 columns). */
+.about .intro {
+  grid-template-columns: calc(656 * var(--u)) minmax(0, calc(561 * var(--s)));
+}
+
 .intro {
   position: relative;
   z-index: 1;
@@ -58,7 +64,8 @@
 }
 
 @media (max-width: 1023px) {
-  .intro {
+  .intro,
+  .about .intro {
     grid-template-columns: 1fr;
     padding: 0 var(--pad);
     row-gap: 16px;
@@ -125,5 +132,14 @@
   .cardsTight {
     margin-top: 20px;
     padding: 0 25px;
+  }
+}
+
+/* Phones, About (mobile design): the section turns dark behind its lower
+   cards, so the dark "What we Believe." follows straight on. */
+@media (max-width: 767px) {
+  .about {
+    padding-bottom: 8px;
+    background: linear-gradient(180deg, var(--white) 0, var(--white) calc(100% - 170px), #000 calc(100% - 170px));
   }
 }

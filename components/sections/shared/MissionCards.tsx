@@ -34,12 +34,12 @@ const CARDS = [
  * tapping (touch) a card widens it while the others narrow. On mobile the
  * cards become a one-open-at-a-time accordion.
  */
-export function MissionCards() {
+export function MissionCards({ variant = "home" }: { variant?: "home" | "about" }) {
   const [active, setActive] = useState<string>("vision");
   const canHover = useCanHover();
 
   return (
-    <div className={styles.cards} onMouseLeave={() => canHover && setActive("vision")}>
+    <div className={`${styles.cards} ${variant === "about" ? styles.aboutCards : ""}`} onMouseLeave={() => canHover && setActive("vision")}>
       {CARDS.map((card) => {
         const open = active === card.id;
         return (

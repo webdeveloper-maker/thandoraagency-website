@@ -64,9 +64,10 @@
   }
 }
 
-/* The Figma mobile home goes from "What they say" straight to the CTA. */
+/* The mobile designs (Home and About) go straight to the CTA band. */
 @media (max-width: 767px) {
-  .home {
+  .home,
+  .about {
     display: none;
   }
 }

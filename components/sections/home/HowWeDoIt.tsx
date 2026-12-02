@@ -41,8 +41,6 @@ const ROW = [0.33, 0.93] as const;
 const DROP = 100;
 /** ...at the same size as a step (Figma frame). */
 const REST_SCALE = 1;
-/** Column pitch in Figma px: 583 wide + 60 gap. */
-const PITCH = 643;
 /** Figma px → CSS length in the pinned frame's units. */
 const fu = (px: number) => `calc(${px} * var(--u))`;
 
@@ -63,10 +61,13 @@ function StepCol({ i, split, textOpacity, live, state, current }: ColProps) {
   const m = s.title.match(/^Step (\d+) - (.*)$/);
   const frame = processSteps[FRAME_ORDER[i]].image;
   // At rest every column sits on the first column's spot (stacked).
-  const x = useTransform(split, (t) => fu(-(1 - t) * i * PITCH));
+  // (--col / --gap: column width and gap, set in the stylesheet.)
+  const x = useTransform(split, (t) => `calc(${-(1 - t) * i} * (var(--col) + var(--gap)))`);
   // The finished temple (last column) shows at rest; the earlier stages
-  // appear behind it as the split begins.
-  const imgOpacity = useTransform(split, (t) => (i === last ? 1 : scrollRange(t, 0, 0.35, 0, 1)));
+  // switch on, fully solid, the moment the split begins (they start hidden
+  // right behind it). A gradual fade left them see-through while they slid
+  // out, which read as a blurry ghost of the temple.
+  const imgOpacity = useTransform(split, (t) => (i === last || t > 0.005 ? 1 : 0));
 
   return (
     <motion.li
@@ -123,6 +124,8 @@ export function HowWeDoIt() {
   // Phones: grow from the column's centre so the big temple stays centred.
   const originX = phone ? 291.5 : 583;
   const [active, setActive] = useState(0);
+  // Left one of the two full steps on screen (the next one peeks in, faded).
+  const [left, setLeft] = useState(0);
   const [spread, setSpread] = useState(false);
   const travel = useMotionValue(0);
 
@@ -161,7 +164,12 @@ export function HowWeDoIt() {
 
   useMotionValueEvent(split, "change", (t) => setSpread(t >= 0.98));
   useMotionValueEvent(rowT, "change", (t) => {
-    if (live) setActive(Math.min(last, Math.round(t * last)));
+    if (!live) return;
+    setActive(Math.min(last, Math.round(t * last)));
+    // Which step is at the left of the screen, from the row's real offset.
+    const cols = rowRef.current?.children;
+    const pitch = cols && cols.length > 1 ? (cols[1] as HTMLElement).offsetLeft - (cols[0] as HTMLElement).offsetLeft : 0;
+    setLeft(pitch ? Math.min(last - 1, Math.round((t * travel.get()) / pitch)) : 0);
   });
 
   return (
@@ -195,7 +203,7 @@ export function HowWeDoIt() {
             <motion.ol
               ref={rowRef}
               className={styles.row}
-              style={live ? { x: rowX, y: rowY, scale: rowScale, transformOrigin: `${fu(originX)} ${fu(592)}` } : undefined}
+              style={live ? { x: rowX, y: rowY, scale: rowScale, transformOrigin: `calc(${originX} * var(--k)) calc(592 * var(--k))` } : undefined}
               aria-label="Our process"
             >
               {processSteps.map((s, i) => (
@@ -205,7 +213,7 @@ export function HowWeDoIt() {
                   split={split}
                   textOpacity={textOpacity}
                   live={live}
-                  state={!live || !spread || i <= active ? styles.reached : styles.ahead}
+                  state={!live || !spread || i <= left + 1 ? styles.reached : styles.ahead}
                   current={live && spread && i === active}
                 />
               ))}

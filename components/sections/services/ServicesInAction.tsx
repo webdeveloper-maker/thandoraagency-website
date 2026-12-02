@@ -46,8 +46,8 @@ export function ServicesInAction() {
       </ul>
 
       <div className={styles.actions}>
-        {/* TODO: point to the blog once it exists. */}
-        <PillButton href="/contact/" variant="white" size="sm" className={styles.allBlogs}>
+        {/* The blog isn't built yet: the coming-soon page stands in. */}
+        <PillButton href="/coming-soon/" variant="white" size="sm" className={styles.allBlogs}>
           All Blogs
         </PillButton>
       </div>

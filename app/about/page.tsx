@@ -21,7 +21,11 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <GradientBanner
-        title="building brands that people actually notice"
+        title={
+          <>
+            building <span data-hl>brands</span> that people actually notice
+          </>
+        }
         body="We help businesses stand out in the digital world through strategic marketing, creative solutions and powerful digital experiences."
         bodyWidth={646}
         button={{ label: "Explore Services", href: "/services/", rounded: true }}

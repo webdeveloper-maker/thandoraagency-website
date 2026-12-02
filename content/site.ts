@@ -63,10 +63,10 @@ export const footer = {
     {
       title: "Services",
       links: [
-        { label: "Strategy", href: "/services/" },
-        { label: "Identity", href: "/services/" },
-        { label: "Experience", href: "/services/" },
-        { label: "Marketing", href: "/services/" },
+        { label: "Strategy", href: "/coming-soon/" },
+        { label: "Identity", href: "/coming-soon/" },
+        { label: "Experience", href: "/coming-soon/" },
+        { label: "Marketing", href: "/coming-soon/" },
       ],
     },
     {

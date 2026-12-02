@@ -1,0 +1,127 @@
+/* Coming soon: one full screen, centred, on the site's white with the faint
+   carved symbol and grid lines behind. */
+.page {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) var(--pad) 72px;
+  overflow: hidden;
+  background: var(--white);
+  text-align: center;
+}
+
+.gridA {
+  left: -10%;
+  top: -12%;
+}
+
+.gridB {
+  right: -12%;
+  bottom: -18%;
+}
+
+.symbol {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(900px, 120vw);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+}
+
+.mark {
+  width: clamp(120px, 14vw, 170px);
+  height: auto;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* COMING SOON: small blue caps with a pulsing dot */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(40, 90, 253, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px rgba(40, 90, 253, 0);
+  }
+}
+
+.title {
+  margin-top: 14px;
+  font-size: var(--fs-h2-close);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--navy-900);
+}
+
+.copy {
+  max-width: 540px;
+  margin: 18px auto 0;
+  font-size: var(--fs-intro);
+  line-height: 1.6;
+  color: var(--grey-600);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 34px;
+  }
+
+  .copy {
+    font-size: 15px;
+  }
+}

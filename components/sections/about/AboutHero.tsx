@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { GridDecor } from "@/components/ui/Decor";
+import { PillButton } from "@/components/ui/PillButton";
 import { ease } from "@/lib/motion";
 import { u } from "@/lib/u";
 import styles from "@/styles/sections/about/AboutHero.module.css";
@@ -69,6 +70,30 @@ export function AboutHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={t(0.5)}
       />
+
+      {/* Phones (mobile design): LET'S TALK under the logo, and the scroll
+          hint over a fade at the foot. */}
+      {/* Phones (mobile design): the hand rising from its red sleeve at the
+          bottom right, and the thin arrow from the statement to the logo. */}
+      <motion.img
+        className={styles.mHand}
+        src={asset("/images/about/hero/about-hand-human-mobile.avif")}
+        alt=""
+        width={393}
+        height={387}
+        aria-hidden
+        initial={reduce ? false : { y: "35%", opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={t(0.1)}
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.mArrow} src={asset("/images/decor/arrow-curve-down.avif")} alt="" width={127} height={122} aria-hidden />
+      <PillButton href="/contact/" size="sm" className={styles.mCta}>
+        Let’s Talk
+      </PillButton>
+      <p className={styles.mCue} aria-hidden>
+        Scroll to explore <span>↓</span>
+      </p>
 
       {/* Hand-drawn arrow (Figma): curves up from the statement to the
           tagline, drawing itself in once the hero has settled. */}

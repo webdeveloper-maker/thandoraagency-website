@@ -146,3 +146,11 @@
     font-size: 18px;
   }
 }
+
+/* Phones (mobile About design): the page goes from "What we Believe."
+   straight to the closing CTA. */
+@media (max-width: 767px) {
+  .section {
+    display: none;
+  }
+}

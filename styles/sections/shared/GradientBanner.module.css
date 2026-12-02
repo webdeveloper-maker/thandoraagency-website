@@ -310,3 +310,26 @@
     margin: 0;
   }
 }
+
+/* Phones (dark banner, mobile design): highlighted word blue, a blue
+   button, and no white notch: the dark fades softly into the white
+   section below instead. */
+@media (max-width: 767px) {
+  .banner:not(.mobileBlue) .title [data-hl] {
+    color: var(--blue-400);
+  }
+
+  .banner:not(.mobileBlue) .actions a {
+    background: var(--blue-600);
+    color: var(--white);
+  }
+
+  .banner:not(.mobileBlue):not(.hideOnMobile) {
+    padding-bottom: 120px;
+  }
+
+  .banner:not(.mobileBlue) .bg {
+    -webkit-mask: linear-gradient(180deg, #000 0, #000 calc(100% - 140px), transparent 100%);
+    mask: linear-gradient(180deg, #000 0, #000 calc(100% - 140px), transparent 100%);
+  }
+}

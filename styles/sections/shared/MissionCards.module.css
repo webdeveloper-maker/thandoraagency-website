@@ -297,3 +297,25 @@
     line-height: 17px;
   }
 }
+
+/* Phones, About (mobile design): titles in title case, and an arrow in a
+   white circle on the closed bars instead of "+". */
+@media (max-width: 767px) {
+  .aboutCards .title {
+    font-size: 21px;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .aboutCards .vertical {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .aboutCards .toggle::after {
+    content: "→";
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy-900);
+  }
+}

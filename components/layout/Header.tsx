@@ -246,7 +246,7 @@ export function Header() {
                         animate={{ backgroundPosition: "0% 0%" }}
                         transition={{ delay: 0.15 + i * 0.07, duration: 0.9, ease: ease.out }}
                       >
-                        {item.label}
+                        {item.href === "/contact/" ? "Contact us" : item.label}
                       </motion.span>
                     </Link>
                   </li>
@@ -259,7 +259,7 @@ export function Header() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.15 + nav.length * 0.07, duration: 0.6, ease: ease.out }}
             >
-              <PillButton href="/contact/" variant="white" className={styles.menuCta} onClick={() => setOpen(false)}>
+              <PillButton href="/contact/" size="sm" className={styles.menuCta} onClick={() => setOpen(false)}>
                 Let’s Talk
               </PillButton>
             </motion.div>

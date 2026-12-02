@@ -662,6 +662,22 @@
     font-size: calc(8.5 * var(--m));
   }
 
+  /* No animated blur on phones: re-blurring the card, floats and pills on
+     every scroll frame is too heavy for phone GPUs and made the scene
+     shake. They still fade and slide in. (!important beats the inline
+     filter the scroll animation writes.) */
+  .cardSlot,
+  .float,
+  .pills li {
+    filter: none !important;
+    will-change: opacity, transform;
+  }
+
+  .stage {
+    height: 100svh;
+    transform: translateZ(0);
+  }
+
   /* Floats: phone spot, desktop design at 45% (their sizes run on --u/--s). */
   .float {
     --u: calc(var(--m) * 0.45);

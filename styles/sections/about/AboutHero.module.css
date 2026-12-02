@@ -166,52 +166,153 @@
 }
 
 
+.mCta,
+.mCue,
+.mHand,
+.mArrow {
+  display: none;
+}
+
+/*
+ * Phones (mobile design, 390 wide, sizes in --m): one full screen. The
+ * statement at the top left; the robot hand reaching down-left from the
+ * top right; the arrow curling from the statement to the logo; the logo
+ * (on its grid) in the middle with LET'S TALK under it; the human hand
+ * rising from the bottom right; "Scroll to explore" over a fade at the foot.
+ */
 @media (max-width: 767px) {
   .hero {
-    height: auto;
+    --m: calc(100vw / 390);
+    height: max(100svh, calc(760 * var(--m)));
     min-height: 0;
-    padding: calc(var(--header-h) + 24px) 20px 48px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .union,
-  .arrow,
-  .handLeft,
-  .handRight {
-    display: none;
-  }
-
-  .logo,
-  .statement,
-  .socials {
-    position: relative;
-    left: auto;
-    top: auto;
-    bottom: auto;
-    translate: none;
-  }
-
-  .logo {
-    width: 200px;
+    padding: 0;
   }
 
   .statement {
-    width: auto;
-    margin-top: 32px;
-    text-align: center;
+    left: calc(24 * var(--m));
+    top: calc(84 * var(--m));
+    width: calc(205 * var(--m));
+    font-size: calc(14.5 * var(--m));
+    line-height: 1.4;
+    text-align: left;
   }
 
-  .socials {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px 24px;
-    margin-top: 32px;
+  /* Robot hand: large, its finger reaching down to just above the logo. */
+  .handRight {
+    right: calc(-120 * var(--m));
+    top: calc(30 * var(--m));
+    width: calc(330 * var(--m));
   }
 
-  .handle {
+  .handRight img {
+    rotate: -50deg;
+  }
+
+  /* Thin arrow (mobile design file): from under the statement, curving
+     down-right to the logo. Replaces the drawn desktop arrow. */
+  .arrow,
+  .handLeft {
     display: none;
+  }
+
+  .mArrow {
+    display: block;
+    position: absolute;
+    left: calc(30 * var(--m));
+    top: calc(230 * var(--m));
+    width: calc(110 * var(--m));
+    height: auto;
+    z-index: 3;
+  }
+
+  .union {
+    left: 50%;
+    top: calc(300 * var(--m));
+    width: calc(320 * var(--m));
+    height: auto;
+    translate: -50% 0;
+    opacity: 0.7;
+  }
+
+  .logo {
+    left: 50%;
+    top: calc(330 * var(--m));
+    width: calc(230 * var(--m));
+  }
+
+  .mCta {
+    display: inline-flex;
+    position: absolute;
+    left: 50%;
+    top: calc(560 * var(--m));
+    z-index: 3;
+    translate: -50% 0;
+    width: calc(131 * var(--m));
+    min-height: 0;
+    height: calc(41 * var(--m));
+    padding: 0;
+    justify-content: center;
+    font-size: calc(12 * var(--m));
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+
+  /* Human hand (mobile design file): hand up at the left, sleeve running
+     off the bottom right; it stands on the hero's bottom edge. */
+  .mHand {
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    /* full width, but never taller than the space under LET'S TALK (its
+       finger is ~20% down the image, so it stops just below the pill) */
+    height: min(calc(100% - 540 * var(--m)), calc(100vw * 387 / 393));
+    width: auto;
+  }
+
+  /* Foot: fades into the dark banner below (mobile design), so "Scroll to
+     explore" sits on dark and the two sections run together. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(170 * var(--m));
+    z-index: 4;
+    background: linear-gradient(180deg, rgba(8, 12, 32, 0) 0%, rgba(8, 12, 32, 0.55) 45%, #0b1233 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(180deg, transparent, #000 50%);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%);
+    pointer-events: none;
+  }
+
+  .mCue {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: calc(22 * var(--m));
+    z-index: 5;
+    translate: -50% 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .mCue span {
+    display: inline-block;
+    animation: cue-bob 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes cue-bob {
+  50% {
+    transform: translateY(3px);
   }
 }

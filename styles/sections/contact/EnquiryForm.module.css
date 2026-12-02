@@ -336,3 +336,27 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* Phones: a rounded card with a soft shadow (it was a hard-edged black
+   block); the submit bar keeps to the card's corners. */
+@media (max-width: 767px) {
+  .card {
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(10, 20, 60, 0.28);
+  }
+
+  .form,
+  .success {
+    padding: 30px 18px 18px;
+  }
+
+  .title {
+    padding-bottom: 24px;
+  }
+
+  .submitBar {
+    margin: 22px -18px 0;
+    padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+    border-radius: 0 0 22px 22px;
+  }
+}

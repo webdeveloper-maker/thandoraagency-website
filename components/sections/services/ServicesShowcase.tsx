@@ -70,7 +70,7 @@ const scenes: Scene[] = [
     accent: "#e5484d",
     services: ["Logo Design", "Brand Identity Design", "Graphic Design", "Marketing Creatives"],
     floats: [
-      { src: ui("publish-dialog"), iw: 370, ih: 328, x: 98, y: 134, w: 270, m: { x: 14, y: 394 } },
+      { src: ui("publish-dialog"), iw: 266, ih: 228, x: 121, y: 170, w: 194, m: { x: 24, y: 410 } },
       { src: ui("typography-panel"), iw: 156, ih: 214, x: 1183, y: 106, w: 156, back: true, m: { x: 36, y: 56 } },
       { src: ui("color-picker"), iw: 236, ih: 344, x: 1104, y: 352, w: 236, m: { x: 268, y: 150 } },
     ],
@@ -134,7 +134,9 @@ export function ServicesShowcase() {
       <div
         ref={pinRef}
         className={live ? styles.pin : styles.list}
-        style={live ? { height: `${scenes.length * 170 + 30}vh` } : undefined}
+        // svh: steady while a phone's address bar slides in and out (vh
+        // changes with it there, making the pinned scene jump).
+        style={live ? { height: `${scenes.length * 170 + 30}svh` } : undefined}
       >
         {live ? (
           <div className={styles.stage}>
@@ -252,9 +254,9 @@ function Pill({ name, index, count, order, p }: { name: string; index: number; c
 }
 
 function ServiceLink({ name }: { name: string }) {
-  // TODO: point at each service's own page once they exist.
+  // Each service's own page isn't built yet: the coming-soon page stands in.
   return (
-    <Link href="/contact/" className={styles.pill} aria-label={`${name}: start a conversation`}>
+    <Link href="/coming-soon/" className={styles.pill} aria-label={`${name}: coming soon`}>
       <span>{name}</span>
       <span className={styles.pillIcon} aria-hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

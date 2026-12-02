@@ -40,7 +40,7 @@ export function WhoWeAre({ variant = "home" }: { variant?: "home" | "about" }) {
 
       <div className={`${styles.cards} ${showButton ? "" : styles.cardsTight}`}>
         <Reveal y={40}>
-          <MissionCards />
+          <MissionCards variant={variant} />
         </Reveal>
       </div>
     </section>

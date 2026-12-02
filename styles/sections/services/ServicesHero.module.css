@@ -264,7 +264,8 @@
 
 /* Desktop / tablet headline lines; phones swap in their own four. */
 .phone,
-.mCue {
+.mCue,
+.mCta {
   display: none;
 }
 
@@ -275,8 +276,17 @@
  * "Scroll to explore" hint (as on the mobile Home hero).
  */
 @media (max-width: 767px) {
+  /* Fills the screen (mobile design): headline and LET'S TALK at the top,
+     the note on the right, the temple at the foot with its gopuram on the
+     left; the arrow curls from the note down to the gopuram. The temple
+     grows with the screen height to fill what's left (~420px above it). */
   .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
     padding: calc(var(--header-h) + 20px) 24px 0;
+    /* the temple's unit (it grows with the screen height) */
+    --tu: max(calc(100vw / 980), calc((100svh - 395px) / 733));
   }
 
   .desk {
@@ -296,24 +306,49 @@
     text-transform: none;
   }
 
-  .note {
-    max-width: 270px;
-    margin-top: 16px;
-    font-size: 13px;
-    line-height: 1.3;
+
+  /* Same pill as the mobile Home hero: 131 x 41, 12px. */
+  .mCta {
+    display: inline-flex;
+    align-self: flex-start;
+    width: calc(131 * 100vw / 390);
+    min-height: 0;
+    height: calc(41 * 100vw / 390);
+    margin-top: 20px;
+    padding: 0;
+    justify-content: center;
+    font-size: calc(12 * 100vw / 390);
+    font-weight: 600;
+    letter-spacing: 0.18em;
   }
 
-  /* Arrow: from under the note, curling down-left onto the temple. */
+  /* Note: a centred block on the right half (mobile design). */
+  .note {
+    width: 72%;
+    max-width: 280px;
+    margin: 20px 0 0 auto;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  /* Arrow: right under the note, curling down then left, its tip on the
+     gopuram's flank (118 temple px in, + its width). In the flow, so it
+     always starts at the note; it overlaps the temple's empty sky. The
+     drawn arrow is turned so it points left (its box is 44 x 64, shown
+     64 x 44). */
   .arrow {
     display: block;
     position: relative;
     order: 3;
-    left: 96px;
+    left: auto;
     top: auto;
+    bottom: auto;
     width: 44px;
     height: 64px;
-    margin-top: 6px;
-    transform: rotate(28deg);
+    margin: 2px 0 -56px calc(118 * var(--tu) + 14px);
+    transform: scaleY(-1) rotate(90deg);
+    z-index: 5;
   }
 
   .mark {
@@ -325,9 +360,10 @@
 
   /* Larger temple, the gopuram towering on the left. */
   .temple {
-    --u: calc(100vw / 1180);
-    margin-top: -28px;
-    margin-left: calc(-24px - 60 * var(--u));
+    --u: var(--tu);
+    margin-top: auto;
+    /* gopuram tip ~118 temple px in from the screen's left edge */
+    margin-left: calc(-24px - 260 * var(--u));
   }
 
   .temple::after {
@@ -339,6 +375,11 @@
     height: 40%;
     z-index: 4;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.45));
+    /* the temple blurs softly behind "Scroll to explore" */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    mask-image: linear-gradient(180deg, transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%);
     pointer-events: none;
   }
 

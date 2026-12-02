@@ -74,3 +74,20 @@
     margin: 40px calc(-1 * var(--pad)) 0;
   }
 }
+
+/* Phones: the intro with more presence; the form as a rounded card with
+   room around it, rising over the blue section below. */
+@media (max-width: 767px) {
+  .top {
+    padding: calc(var(--header-h) + 28px) 16px 0;
+    margin-bottom: -48px;
+  }
+
+  .intro {
+    padding: 0 8px;
+  }
+
+  .form {
+    margin: 28px 0 0;
+  }
+}

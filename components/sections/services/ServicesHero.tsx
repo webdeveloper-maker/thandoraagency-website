@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { GridDecor } from "@/components/ui/Decor";
+import { PillButton } from "@/components/ui/PillButton";
 import { asset } from "@/lib/asset";
 import { ease } from "@/lib/motion";
 import { u } from "@/lib/u";
@@ -91,6 +92,10 @@ export function ServicesHero() {
               </span>
             ))}
           </h1>
+          {/* Phones (mobile design): LET'S TALK under the headline. */}
+          <PillButton href="/contact/" size="sm" className={styles.mCta}>
+            Let’s Talk
+          </PillButton>
         </motion.div>
 
         <motion.p

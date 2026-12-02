@@ -177,3 +177,59 @@
     margin-left: -6%;
   }
 }
+
+/* Phones: headline and details first, the scene at the foot; the details
+   in a translucent panel with dividers. The top clears the form card that
+   overlaps it. */
+@media (max-width: 767px) {
+  .content {
+    order: 1;
+    padding: 96px 20px 8px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .details {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 28px;
+    padding: 4px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .item,
+  .wide {
+    min-width: 0;
+    padding: 14px 0;
+  }
+
+  .item + .item {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .item dt {
+    font-size: 11px;
+  }
+
+  .item dd {
+    font-size: 17px;
+  }
+
+  .map {
+    width: 100%;
+    margin-top: 16px;
+    border-radius: 18px;
+  }
+
+  .scene {
+    order: 2;
+    width: 112%;
+    margin: 24px 0 0 -6%;
+  }
+}

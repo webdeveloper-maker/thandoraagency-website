@@ -93,7 +93,13 @@ export function Believe() {
   const rowRef = useRef<HTMLOListElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const live = useMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)") && !reduce;
+  // Pinned on desktop and on phones (mobile design); tablets get the deck.
+  const live =
+    useMedia(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference), (max-width: 767px) and (prefers-reduced-motion: no-preference)",
+    ) && !reduce;
+  // Phones keep the note under the cards instead of fading it out.
+  const phone = useMedia("(max-width: 767px)");
 
   // Deck (unpinned): order[0] is the card at the back; the last is in front.
   const [order, setOrder] = useState(() => believeCards.map((_, i) => i));
@@ -160,7 +166,7 @@ export function Believe() {
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={styles.symbol} src={asset("/images/brand/carved-symbol.svg")} alt="" width={858} height={813} aria-hidden />
-        <motion.div className={styles.noteWrap} style={live ? { opacity: noteOpacity, y: noteY } : undefined}>
+        <motion.div className={styles.noteWrap} style={live && !phone ? { opacity: noteOpacity, y: noteY } : undefined}>
           <Reveal className={styles.note}>
             <p>
               By the way , those aren’t just random carvings, they are <b>numbers in Thamiz</b> like 1, 2, 3 ... Look it
@@ -169,6 +175,11 @@ export function Believe() {
           </Reveal>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={styles.arrow} src={asset("/images/decor/arrow-loop.avif")} alt="" width={170} height={146} aria-hidden />
+          {/* Phones (mobile design): a curve from beside the note up to the cards. */}
+          <svg className={styles.mArrow} viewBox="0 0 60 92" fill="none" aria-hidden>
+            <path d="M52 88C30 80 12 56 15 12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M7.5 18 15.5 2 23 17.5Z" fill="currentColor" />
+          </svg>
         </motion.div>
 
         {live ? (
@@ -193,6 +204,15 @@ export function Believe() {
             <div ref={endRef} className={styles.rowEnd} aria-hidden />
           </>
         ) : (
+          <>
+          {/* Phones (mobile design): a swipeable row, the next card peeking in. */}
+          <ul className={styles.swipe} aria-label="What we believe">
+            {believeCards.map((card) => (
+              <li key={card.title} className={styles.swipeCard}>
+                <CardFace card={card} />
+              </li>
+            ))}
+          </ul>
           <div className={styles.deckWrap}>
             <div
               className={styles.deck}
@@ -232,6 +252,7 @@ export function Believe() {
               </button>
             </div>
           </div>
+          </>
         )}
       </div>
     </section>
