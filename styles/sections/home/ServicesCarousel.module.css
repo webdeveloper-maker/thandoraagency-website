@@ -484,3 +484,33 @@
     display: none;
   }
 }
+
+/* Phones: the square mobile-design cards show whole; their arrow circle is
+   drawn in the image (24 of 300, 24 in from the corner), so the link sits
+   invisibly over it. */
+@media (max-width: 767px) {
+  .card img {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  .cardShade {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 50%);
+  }
+
+  .cardGo {
+    right: 8%;
+    bottom: 8%;
+    width: 8%;
+    height: 8%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .cardGo svg {
+    display: none;
+  }
+}

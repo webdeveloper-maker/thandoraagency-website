@@ -7,6 +7,8 @@ export const featuredServices = [
     title: "Social Media Marketing",
     body: "Build brand awareness, engage your audience and create meaningful connections through strategic social media campaigns.",
     image: asset("/images/home/what-we-do/service-social.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/what-we-do/service-social-mobile.avif"),
     color: "#da6517",
   },
   {
@@ -14,6 +16,8 @@ export const featuredServices = [
     title: "Search Engine Optimization (SEO)",
     body: "Improve your website's search engine visibility, attract relevant visitors and build a stronger online presence with effective SEO strategies.",
     image: asset("/images/home/what-we-do/service-seo.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/what-we-do/service-seo-mobile.avif"),
     color: "#425c3b",
   },
   {
@@ -21,6 +25,8 @@ export const featuredServices = [
     title: "Website Design & Development",
     body: "Create visually appealing, responsive and user-friendly websites that represent your brand and deliver better digital experiences.",
     image: asset("/images/home/what-we-do/service-website.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/what-we-do/service-website-mobile.avif"),
     color: "#986d46",
   },
   {
@@ -28,6 +34,8 @@ export const featuredServices = [
     title: "Google Ads & PPC Marketing",
     body: "Reach potential customers with targeted advertising campaigns designed to increase visibility, generate leads and support business goals.",
     image: asset("/images/home/what-we-do/service-google-ads.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/what-we-do/service-google-ads-mobile.avif"),
     color: "#6a1c07",
   },
 ] as const;
@@ -37,26 +45,36 @@ export const whyReasons = [
     title: "Creative Thinking.",
     body: "Fresh ideas and unique approaches to make your brand stand out.",
     image: asset("/images/home/why-choose-us/why-creative-thinking.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/why-choose-us/why-creative-thinking-mobile.avif"),
   },
   {
     title: "Strategic  Approach.",
     body: "Marketing strategies planned around your business goals and target audience.",
     image: asset("/images/home/why-choose-us/why-strategic-approach.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/why-choose-us/why-strategic-approach-mobile.avif"),
   },
   {
     title: "Customized Solutions.",
     body: "Digital marketing solutions tailored to your brand's unique requirements.",
     image: asset("/images/home/why-choose-us/why-customized-solutions.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/why-choose-us/why-customized-solutions-mobile.avif"),
   },
   {
     title: "Growth Focused Mindset.",
     body: "A commitment to helping your business strengthen its digital presence.",
     image: asset("/images/home/why-choose-us/why-growth-focused-mindset.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/why-choose-us/why-growth-focused-mindset-mobile.avif"),
   },
   {
     title: "Clear Communication.",
     body: "Open communication and a collaborative approach at every stage.",
     image: asset("/images/home/why-choose-us/why-clear-communication.avif"),
+    /** Phones (mobile design). */
+    mImage: asset("/images/home/why-choose-us/why-clear-communication-mobile.avif"),
   },
 ] as const;
 

@@ -269,8 +269,12 @@ export function ServicesCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${featuredServices.length}: ${s.title}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.image} alt="" width={1280} height={550} loading="eager" fetchPriority="low" draggable={false} />
+                {/* Phones get the square mobile-design card. */}
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={s.mImage} width={300} height={300} />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.image} alt="" width={1280} height={550} loading="eager" fetchPriority="low" draggable={false} />
+                </picture>
                 <div className={styles.cardShade} aria-hidden />
                 <div className={styles.cardText}>
                   <h3>{s.title}</h3>

@@ -180,6 +180,12 @@
   .vision.open .image {
     transform: scale(1.1157);
   }
+  /* Keep the open card's slide while hovered (the hover zoom alone
+     replaced it, moving the figure back under the text). */
+  .open.mission:hover .image,
+  .open.story:hover .image {
+    transform: translateX(28%) scale(1.03);
+  }
 }
 
 /* Mobile (Figma mobile home): accordion. The open card is 246 tall with
@@ -317,5 +323,13 @@
     font-size: 14px;
     font-weight: 600;
     color: var(--navy-900);
+  }
+}
+
+/* Phones: the story photo has "Marketing with purpose" printed on its left;
+   the closed bar shows the band above it instead. */
+@media (max-width: 767px) {
+  .story:not(.open) .image {
+    object-position: 50% 12%;
   }
 }

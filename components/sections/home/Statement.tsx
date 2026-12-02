@@ -32,6 +32,7 @@ export function Statement() {
   return (
     <section ref={ref} className={styles.section} aria-label="Tradition meets technology">
       <Mandala
+        className={styles.union}
         src={asset("/images/decor/union-statement.svg")}
         width={465.933}
         height={433.911}

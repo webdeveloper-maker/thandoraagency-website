@@ -92,6 +92,8 @@ const scenes: Scene[] = [
 ];
 
 const photo = (id: string, blur = false) => asset(`/images/services/what-we-do/${id}${blur ? "-blur" : ""}.avif`);
+/** Phones: the mobile design's tall card photo (no painted title). */
+const photoPhone = (id: string) => asset(`/images/services/what-we-do/${id}-mobile.avif`);
 
 /* Timeline inside one scene's slice of the scroll (0 → 1). */
 const T = {
@@ -209,11 +211,17 @@ function SceneView({ scene, index, count, p }: { scene: Scene; index: number; co
       ))}
       <motion.div className={styles.cardSlot} style={{ opacity: vis, filter: blur, scale }}>
         <div className={styles.card}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photo(scene.id, true)} alt="" width={1084} height={458} loading="lazy" />
-          <motion.div className={styles.sharp} style={{ opacity: sharpOpacity }}>
+          <picture className={styles.soft}>
+            <source media="(max-width: 767px)" srcSet={photoPhone(scene.id)} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo(scene.id)} alt="" width={1084} height={458} loading="lazy" />
+            <img src={photo(scene.id, true)} alt="" width={1084} height={458} loading="lazy" />
+          </picture>
+          <motion.div className={styles.sharp} style={{ opacity: sharpOpacity }}>
+            <picture>
+              <source media="(max-width: 767px)" srcSet={photoPhone(scene.id)} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo(scene.id)} alt="" width={1084} height={458} loading="lazy" />
+            </picture>
             {/* The big title is painted in the photo; this one is for screen readers. */}
             <h3 className="sr-only">{scene.title}</h3>
             {/* Phones crop the photo to its right side, past the painted

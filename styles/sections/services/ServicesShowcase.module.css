@@ -88,7 +88,8 @@
   box-shadow: 0 calc(30 * var(--s)) calc(80 * var(--s)) rgba(0, 0, 0, 0.55);
 }
 
-.card > img,
+.soft,
+.soft img,
 .sharp,
 .sharp img {
   position: absolute;
@@ -608,11 +609,17 @@
     border-radius: 12px;
   }
 
-  /* Crop to the right of the painted title. */
-  .card > img,
+  /* The mobile-design photo fills the tall card; the soft layer is the
+     same photo blurred once (a static blur, not animated). */
+  .soft img,
   .sharp img {
     object-fit: cover;
-    object-position: 82% 50%;
+    object-position: 50% 50%;
+  }
+
+  .soft img {
+    filter: blur(10px) saturate(0.9);
+    transform: scale(1.08);
   }
 
   .sharp::after {

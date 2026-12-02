@@ -145,8 +145,12 @@ export function WhyChooseUs() {
             <motion.ul ref={stripRef} className={styles.strip} style={live ? { x: stripX } : undefined}>
               {whyReasons.map((r, i) => (
                 <li key={r.title} className={styles.card}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.image} alt="" width={582} height={582} loading="eager" fetchPriority="low" />
+                  <picture>
+                    {/* Phones: the mobile design's pre-blurred card photo. */}
+                    <source media="(max-width: 767px)" srcSet={r.mImage} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.image} alt="" width={582} height={582} loading="eager" fetchPriority="low" />
+                  </picture>
                   <div className={styles.cardText}>
                     <h3>{r.title}</h3>
                     <p style={{ fontWeight: i === 0 ? 600 : 700 }}>{r.body}</p>
@@ -157,12 +161,18 @@ export function WhyChooseUs() {
           </motion.div>
 
           <motion.div className={styles.sage} {...enter({ x: "-70%", y: "45%", opacity: 0 })} aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/home/why-choose-us/why-sage.avif")} alt="" width={465} height={643} loading="eager" fetchPriority="low" />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={asset("/images/home/why-choose-us/why-sage-mobile.avif")} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/images/home/why-choose-us/why-sage.avif")} alt="" width={465} height={643} loading="eager" fetchPriority="low" />
+            </picture>
           </motion.div>
           <motion.div className={styles.young} {...enter({ x: "65%", y: "45%", opacity: 0 }, 0.1)} aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/home/why-choose-us/why-young.avif")} alt="" width={599} height={658} loading="eager" fetchPriority="low" />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={asset("/images/home/why-choose-us/why-young-mobile.avif")} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/images/home/why-choose-us/why-young.avif")} alt="" width={599} height={658} loading="eager" fetchPriority="low" />
+            </picture>
           </motion.div>
         </div>
       </div>

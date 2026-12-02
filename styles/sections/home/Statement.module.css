@@ -118,3 +118,17 @@
     margin: 0;
   }
 }
+
+/* Phones (mobile design): the logo mark large behind the copy, not shrunk
+   to the desktop's scale in the top corner. The wrapper's place and size
+   are inline (desktop), so they're overridden here; the mark itself is
+   sized by --u. */
+@media (max-width: 767px) {
+  .union {
+    --u: calc(100vw / 500);
+    left: calc(20 * var(--m)) !important;
+    top: calc(-10 * var(--m)) !important;
+    width: calc(420 * var(--m)) !important;
+    height: calc(420 * var(--m)) !important;
+  }
+}

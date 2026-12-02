@@ -23,7 +23,8 @@ const CARDS = [
   {
     id: "story",
     label: "OUR STORY",
-    image: asset("/images/shared/who-we-are/story.avif"),
+    image: asset("/images/shared/who-we-are/story-desktop.avif"),
+    mImage: asset("/images/shared/who-we-are/story-mobile.avif"),
     title: "Every Great Brand Begins With a Story",
     body: "THANDORA was founded with a simple idea: every business deserves to be seen, heard and remembered. We started our journey with a passion for creativity, technology and digital marketing. Our goal is to help businesses build a meaningful online presence through innovative ideas, strategic thinking and creative digital solutions.",
   },
@@ -48,8 +49,11 @@ export function MissionCards({ variant = "home" }: { variant?: "home" | "about" 
             className={`${styles.card} ${styles[card.id]} ${open ? styles.open : ""}`}
             onMouseEnter={() => canHover && setActive(card.id)}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className={styles.image} src={card.image} alt="" width={725} height={510} loading="lazy" />
+            <picture>
+              {"mImage" in card && <source media="(max-width: 767px)" srcSet={card.mImage} />}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.image} src={card.image} alt="" width={725} height={510} loading="lazy" />
+            </picture>
             <div className={styles.shade} aria-hidden />
 
             <button

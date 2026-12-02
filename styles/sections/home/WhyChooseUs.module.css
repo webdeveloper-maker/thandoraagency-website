@@ -454,3 +454,11 @@
     height: 235px;
   }
 }
+
+/* Phones: the mobile-design card photos come pre-blurred, so the live
+   backdrop blur (heavy while the strip slides) is off. */
+@media (max-width: 767px) {
+  .card::before {
+    display: none;
+  }
+}
