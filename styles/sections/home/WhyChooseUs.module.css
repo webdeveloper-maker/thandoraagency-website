@@ -389,11 +389,12 @@
 }
 
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  /* --band-top: where the band holds (low on the screen, but never pushing
-     the heading under the header). */
+  /* --band-top: where the band holds: on the screen's bottom edge, so the
+     statues stand on it with no empty strip below (but never pushing the
+     heading under the header). */
   .section {
     --m-band: 385px;
-    --band-top: max(calc(80px + var(--intro-h, 0px)), calc(100svh - 446px));
+    --band-top: max(calc(80px + var(--intro-h, 0px)), calc(100svh - var(--m-band)));
   }
 
   .top {
